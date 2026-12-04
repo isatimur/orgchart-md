@@ -1,0 +1,73 @@
+# A volunteer food pantry. Fictional.
+title: Hope Street Pantry
+subtitle: Our volunteer team
+footer: Every role is unpaid. Thank you to everyone on this page.
+theme: charity
+teams:
+  Trustees: "#2f6f4e"
+  Sorting: "#a8700a"
+people:
+  - name: Margaret Ellison
+    role: Chair of trustees
+    team: Trustees
+  - name: Ahmed Siddiqui
+    role: Pantry coordinator
+    reports_to: Margaret Ellison
+    team: Trustees
+  - name: Bridget Ng
+    role: Treasurer
+    reports_to: Margaret Ellison
+    team: Trustees
+    dotted_to: Ahmed Siddiqui
+  - name: Frank Delaney
+    role: Sorting lead
+    reports_to: Ahmed Siddiqui
+    team: Sorting
+  - name: Keisha Brown
+    role: Sorting volunteer
+    reports_to: Frank Delaney
+    team: Sorting
+  - name: Ollie Stevens
+    role: Sorting volunteer
+    reports_to: Frank Delaney
+    team: Sorting
+  - name: Mei-Ling Zhou
+    role: Sorting volunteer
+    reports_to: Frank Delaney
+    team: Sorting
+  - name: Dot Wilkins
+    role: Sorting volunteer
+    reports_to: Frank Delaney
+    team: Sorting
+  - name: Rosa Hernandez
+    role: Welcome desk lead
+    reports_to: Ahmed Siddiqui
+    team: Welcome
+  - name: Ibrahim Yusuf
+    role: Welcome volunteer
+    reports_to: Rosa Hernandez
+    team: Welcome
+  - name: Cathy O'Neill
+    role: Welcome volunteer
+    reports_to: Rosa Hernandez
+    team: Welcome
+  - name: Stan Kowalski
+    role: Driver lead
+    reports_to: Ahmed Siddiqui
+    team: Drivers
+  - name: Priti Shah
+    role: Saturday driver
+    reports_to: Stan Kowalski
+    team: Drivers
+  - name: Joe Armitage
+    role: Saturday driver
+    reports_to: Stan Kowalski
+    team: Drivers
+  - role: Weekday driver
+    reports_to: Stan Kowalski
+    team: Drivers
+    vacancy: true
+  - role: Volunteer coordinator
+    reports_to: Ahmed Siddiqui
+    team: Welcome
+    vacancy: true

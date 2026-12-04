@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orgchart MD · Turn a team list into a clear org chart you can print or share.</title>
+<meta name="description" content="Turn a team list into a clear org chart you can print or share. An open-source agent skill and zero-dependency Node CLI with five themes, open roles, dotted lines and a team directory.">
+<link rel="canonical" href="https://isatimur.github.io/orgchart-md/">
+<meta name="theme-color" content="#eef1ea">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orgchart MD">
+<meta property="og:description" content="Turn a team list into a clear org chart you can print or share.">
+<meta property="og:url" content="https://isatimur.github.io/orgchart-md/">
+<meta property="og:image" content="https://isatimur.github.io/orgchart-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Orgchart MD: Turn a team list into a clear org chart you can print or share. Beside the title, an org chart for a small startup.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&amp;family=Onest:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="orgchart-md home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#c8f21b"/><path d="M32 24v8M16 32h32M16 32v6M48 32v6" stroke="#0d1b14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="21" y="10" width="22" height="14" rx="3.5" fill="#0d1b14"/><rect x="7" y="38" width="20" height="14" rx="3.5" fill="#0d1b14"/><rect x="37" y="38" width="20" height="14" rx="3.5" fill="#0d1b14"/></svg>orgchart-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a class="nav-cta" href="#install">Install</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill</p>
+        <h1>Turn a team list into a <span class="hl">clear org chart</span> you can print or share.</h1>
+        <p class="lede">Give your coding agent a list of people and who reports to whom. It checks the list, draws the chart, and hands you one page you can print or send.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/orgchart-md">Read the source</a>
+        </div>
+        <p class="one-liner">Or run it yourself:<code>npx github:isatimur/orgchart-md render team.yaml</code></p>
+      </div>
+      <div class="stage">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>tidepool-labs.html</span></div>
+          <a href="examples/tidepool-labs.html"><img src="shots/startup.jpg" width="1686" height="1191" alt="An org chart for a fictional 12-person startup in the playful startup theme: a CEO, three team heads in coloured cards, their reports below, and an open role drawn as a dashed card."></a>
+        </div>
+        <pre class="snippet" aria-label="Part of the team file that made the chart"><code><span>- </span><b>name:</b> Jonas Weber
+<span>  </span><b>role:</b> Co-founder and CTO
+<span>  </span><b>reports_to:</b> Maya Okonkwo
+<span>  </span><b>team:</b> Engineering</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="what-title">
+    <div class="wrap">
+      <p class="kicker"><b>00</b>What you get</p>
+      <h2 id="what-title">A tidy chart, not a drawing job.</h2>
+      <ul class="facts">
+        <li><b>Plain files in.</b> YAML, CSV or JSON. A spreadsheet export works as it is.</li>
+        <li><b>Clear trees out.</b> Wide teams wrap into columns. Open roles, dotted lines and team colours are built in.</li>
+        <li><b>Big orgs split well.</b> Large teams move to their own page, with a "continued on page N" link.</li>
+        <li><b>Checked first.</b> Loops, missing managers and duplicate names stop the render, with a fix.</li>
+        <li><b>Any script.</b> Arabic and Hebrew charts run right to left. Names in any alphabet work.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker"><b>01</b>How it works</p>
+      <h2 id="how-title">List it. Check it. Print it.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Write the list</h3>
+          <p>One entry per person, with a name and a manager. Add a role, team and location if you have them.</p>
+          <pre><code><span class="c"># team.yaml</span>
+title: Tidepool Labs
+people:
+  - name: Maya Okonkwo
+    role: CEO
+  - name: Jonas Weber
+    role: CTO
+    reports_to: Maya Okonkwo</code></pre>
+        </li>
+        <li>
+          <h3>Check it</h3>
+          <p>A typo in a manager's name stops the render. The message says what is wrong and how to fix it.</p>
+          <pre><code><span class="e">error:</span> team.yaml: 1 problem
+  - "Ben Carter" reports to
+    "Ada Lovelase", who is not in
+    the list. Did you mean
+    "Ada Lovelace"? Add that person
+    or fix the name.</code></pre>
+        </li>
+        <li>
+          <h3>Render the page</h3>
+          <p>You get one HTML file that prints on A4, US Letter or A3. Large teams continue on more pages.</p>
+          <pre><code>npx github:isatimur/orgchart-md \
+  render team.yaml --out chart.html
+<span class="g">wrote chart.html: chart,
+theme corporate, paper A4,
+1 page</span></code></pre>
+        </li>
+      </ol>
+      <ul class="chips" aria-label="What validate catches">
+        <li>Reporting loops</li>
+        <li>Missing managers</li>
+        <li>Duplicate names</li>
+        <li>Dotted lines to nobody</li>
+        <li>Photos that are missing</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="themes" class="gallery-wrap" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker"><b>02</b>Five themes</p>
+      <h2 id="themes-title">Pick the look that fits the room.</h2>
+      <p class="section-lede">Each theme has its own typefaces, shapes and team colours. Every picture here is real output from the engine. Open one to see the page.</p>
+      <ul class="themes">
+        <li>
+          <a href="examples/northfield-school.html"><img src="shots/corporate.jpg" width="1686" height="1191" loading="lazy" alt="Corporate theme: white cards with a colour band on top, IBM Plex type, a school's staff structure"></a>
+          <p class="cap"><b>corporate</b>Clean white cards, a colour band per team, IBM Plex type. Calm and precise.</p>
+        </li>
+        <li>
+          <a href="examples/tidepool-labs.html"><img src="shots/startup.jpg" width="1686" height="1191" loading="lazy" alt="Startup theme: chunky black outlines, hard shadows, bright pastel team colours"></a>
+          <p class="cap"><b>startup</b>Chunky outlines, hard shadows and bright team colours. Friendly and loud.</p>
+        </li>
+        <li>
+          <a href="examples/hope-pantry.html"><img src="shots/charity.jpg" width="1686" height="1191" loading="lazy" alt="Non-profit theme: soft green page, rounded white cards and a marigold dotted line, for a volunteer food pantry"></a>
+          <p class="cap"><b>charity</b>Soft green page, rounded cards, a marigold thread. Welcoming and human.</p>
+        </li>
+        <li>
+          <a href="examples/ward-7b.html"><img src="shots/government.jpg" width="1686" height="1191" loading="lazy" alt="Government theme: serif names, square boxes and a double rule, for a hospital ward"></a>
+          <p class="cap"><b>government</b>Serif names, square boxes, a double rule. Sober, official and easy to file.</p>
+        </li>
+        <li>
+          <a href="examples/najm-logistics.html"><img src="shots/dashboard.jpg" width="1686" height="1191" loading="lazy" alt="Dark dashboard theme: near-black grid with glowing team bars, an Arabic company chart running right to left"></a>
+          <p class="cap"><b>dashboard</b>Near-black grid, glowing team bars, monospaced labels. Looks best on screen.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark" aria-labelledby="pages-title">
+    <div class="wrap">
+      <p class="kicker"><b>03</b>Big teams and the directory</p>
+      <h2 id="pages-title">When a chart gets too big, it continues.</h2>
+      <p class="section-lede">The engine keeps the type readable. It moves the largest branch to its own page and leaves a link behind. <code>--view directory</code> turns the same list into a team directory.</p>
+      <div class="pages-grid">
+        <figure>
+          <img src="shots/pages-1.jpg" width="1686" height="1191" loading="lazy" alt="Page 1 of a 40-person school chart: the head teacher, the business manager's branch, and a card for the deputy head that says 26 more on page 2">
+          <figcaption><b>Page 1.</b> The overview. The deputy head's branch is on page 2.</figcaption>
+        </figure>
+        <figure>
+          <img src="shots/pages-2.jpg" width="1686" height="1191" loading="lazy" alt="Page 2 of the school chart: the deputy head at the top, with the inclusion team in two columns and a card that continues on page 3">
+          <figcaption><b>Page 2.</b> The branch in full, with a link back to page 1.</figcaption>
+        </figure>
+        <figure>
+          <img src="shots/directory.jpg" width="1191" height="1685" loading="lazy" alt="The same school as a team directory: people grouped by team, each with initials, role, location and manager">
+          <figcaption><b>Directory.</b> Everyone, by team.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker"><b>04</b>Install</p>
+      <h2 id="install-title">Add it to your agent.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/orgchart-md
+/plugin install orgchart-md@orgchart-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/orgchart-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/orgchart-md render team.yaml --out chart.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+
+  <section id="examples" class="gallery-wrap" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="kicker"><b>05</b>Examples</p>
+      <h2 id="examples-title">Five made-up organisations.</h2>
+      <p class="section-lede">Every person and business here is invented. The files live in the <code>examples</code> folder, in three formats.</p>
+      <ul class="examples">
+        <li>
+          <div class="what"><b>Tidepool Labs</b><span>A 12-person startup with one open role and a dotted line.</span></div>
+          <div class="tags"><span>YAML</span><span>startup</span><span>12 people</span></div>
+          <div class="go"><a href="examples/tidepool-labs.html">Chart</a><a href="examples/tidepool-labs-directory.html">Directory</a></div>
+        </li>
+        <li>
+          <div class="what"><b>Northfield Primary School</b><span>A 40-person staff list that continues over two pages.</span></div>
+          <div class="tags"><span>CSV</span><span>corporate</span><span>40 people</span></div>
+          <div class="go"><a href="examples/northfield-school.html">Chart</a><a href="examples/northfield-school-directory.html">Directory</a></div>
+        </li>
+        <li>
+          <div class="what"><b>Hope Street Pantry</b><span>A volunteer charity with a treasurer on a dotted line.</span></div>
+          <div class="tags"><span>YAML</span><span>charity</span><span>16 people</span></div>
+          <div class="go"><a href="examples/hope-pantry.html">Chart</a><a href="examples/hope-pantry-directory.html">Directory</a></div>
+        </li>
+        <li>
+          <div class="what"><b>Ward 7B</b><span>A hospital ward: shift teams, vacancies and a pharmacist on a dotted line.</span></div>
+          <div class="tags"><span>JSON</span><span>government</span><span>23 people</span></div>
+          <div class="go"><a href="examples/ward-7b.html">Chart</a><a href="examples/ward-7b-directory.html">Directory</a></div>
+        </li>
+        <li>
+          <div class="what"><b>Najm Logistics</b><span>An Arabic-named company. The chart runs right to left.</span></div>
+          <div class="tags"><span>JSON</span><span>dashboard</span><span>RTL</span></div>
+          <div class="go"><a href="examples/najm-logistics.html">Chart</a><a href="examples/najm-logistics-directory.html">Directory</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">orgchart-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/orgchart-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

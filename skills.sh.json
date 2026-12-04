@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Orgchart MD",
+      "description": "Turn a team list into a clear org chart you can print or share.",
+      "skills": ["orgchart-md"]
+    }
+  ]
+}

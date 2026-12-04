@@ -1,0 +1,49 @@
+{
+  "name": "orgchart-md",
+  "version": "0.1.0",
+  "description": "Turn a team list into a clear org chart you can print or share. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "orgchart-md": "cli/orgchart-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "org-chart",
+    "team",
+    "printable",
+    "html",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/orgchart-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/orgchart-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/orgchart-md/issues"
+  },
+  "license": "MIT"
+}

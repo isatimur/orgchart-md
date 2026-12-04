@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" data-mode="directory">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool Labs · Team directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=DM+Sans:wght@400;500;700&amp;family=DM+Mono:wght@500&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8dae0;display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+[data-mode=preview] body{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10mm;padding:10mm}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+[data-mode=preview] .page{zoom:.5}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb);break-after:page;page-break-after:always;box-shadow:0 1px 3px rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.2)}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+@media screen{.page{zoom:var(--zoom,1)}}
+@media print{body{display:block;background:none;padding:0}.page{zoom:1!important;box-shadow:none}}
+.p-head{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:calc(var(--u)*17mm);display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.p-titles{min-width:0}
+.p-kicker{font:600 calc(var(--u)*7.4pt)/1.15 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.6mm)}
+.p-title{font:700 calc(var(--u)*20pt)/1.05 var(--fd);overflow-wrap:anywhere}
+.p-sub{font-size:calc(var(--u)*8.6pt);line-height:1.2;color:var(--muted);margin-top:calc(var(--u)*1.4mm)}
+.p-meta{flex:none;text-align:end;font:500 calc(var(--u)*7.4pt)/1.5 var(--fm);color:var(--muted)}
+.p-meta a{color:inherit;text-underline-offset:.4mm}
+.p-meta span,.p-meta a{display:block}
+.tree{position:absolute}
+.edges{position:absolute;left:0;top:0;overflow:visible;fill:none}
+.e{stroke:var(--edge);stroke-width:calc(var(--s)*.4);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ed{stroke:var(--dot);stroke-width:calc(var(--s)*.5);stroke-dasharray:calc(var(--s)*1.7) calc(var(--s)*1.3);stroke-linecap:round;fill:none}
+.dd{fill:var(--dot)}
+.node{position:absolute}
+.card{position:relative;height:calc(var(--s)*19mm);display:flex;align-items:center;gap:calc(var(--s)*2.2mm);padding:0 calc(var(--s)*2.6mm);background:var(--card);overflow:hidden}
+.av{flex:none;width:calc(var(--s)*10.4mm);height:calc(var(--s)*10.4mm);border-radius:50%;display:grid;place-items:center;overflow:hidden;object-fit:cover;background:var(--team);color:var(--on);font:700 calc(var(--s)*8pt)/1 var(--fd);text-transform:uppercase}
+.tx{min-width:0;flex:1}
+.nm,.rl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nm{font:700 calc(var(--s)*8.6pt)/1.12 var(--fd);-webkit-line-clamp:2}
+.rl{font:400 calc(var(--s)*7pt)/1.2 var(--fb);color:var(--muted);-webkit-line-clamp:2;margin-top:calc(var(--s)*.5mm)}
+.mt,.dn{font:500 calc(var(--s)*6.1pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--s)*.7mm)}
+.dn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.more{display:flex;align-items:center;justify-content:center;height:calc(var(--s)*5.5mm);font:600 calc(var(--s)*6.3pt)/1 var(--fb);text-decoration:none;white-space:nowrap;overflow:hidden}
+.p-foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);height:calc(var(--u)*9mm);display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4mm) calc(var(--u)*4.2mm);list-style:none;font:500 calc(var(--u)*7pt)/1.2 var(--fb);color:var(--ink)}
+.lg{display:flex;align-items:center;gap:calc(var(--u)*1.6mm)}
+.sw{display:block;width:calc(var(--u)*3mm);height:calc(var(--u)*3mm);background:var(--team);border-radius:var(--sw-r)}
+.sw-open{background:transparent;border:.3mm dashed var(--ink)}
+.sw-dot{width:calc(var(--u)*7mm);height:0;background:none;border-top:.5mm dashed var(--dot);border-radius:0}
+.sw-more{background:none;width:auto;height:auto;font-weight:700;color:var(--ink)}
+.p-note{flex:none;max-width:45%;font-size:calc(var(--u)*7pt);color:var(--muted);text-align:end}
+.dcols{position:absolute;display:flex}
+.dcol{flex:1;min-width:0}
+.dteam{display:flex;align-items:center;gap:calc(var(--u)*2mm);height:calc(var(--u)*7mm);margin-top:calc(var(--u)*3mm);font:700 calc(var(--u)*9pt)/1 var(--fd);color:var(--ink)}
+.dcol>.dteam:first-child{margin-top:0}
+.dteam i{display:block;flex:none;width:calc(var(--u)*3.4mm);height:calc(var(--u)*3.4mm);background:var(--team);border-radius:var(--sw-r)}
+.dteam span{margin-inline-start:auto;font:500 calc(var(--u)*6.6pt)/1 var(--fm);color:var(--muted)}
+.drow{display:flex;align-items:center;gap:calc(var(--u)*2.6mm);height:calc(var(--u)*11mm)}
+.drow .av{width:calc(var(--u)*7.6mm);height:calc(var(--u)*7.6mm);font-size:calc(var(--u)*6.2pt)}
+.drow .tx{flex:1}
+.drow .nm{font-size:calc(var(--u)*8.6pt);-webkit-line-clamp:1}
+.drow .rl{font-size:calc(var(--u)*7.1pt);-webkit-line-clamp:1;margin-top:calc(var(--u)*.3mm)}
+.mg{font:500 calc(var(--u)*6.2pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{flex:none;max-width:32%;font:500 calc(var(--u)*6.8pt)/1.2 var(--fm);color:var(--muted);text-align:end;overflow-wrap:anywhere}
+
+.theme-startup{--bg:#fff;--ink:#111;--muted:#4b4f58;--line:#d3d7de;--card:#fff;--edge:#111;--dot:#e5195f;--on:#111;--sw-r:50%;
+  --fd:"Bricolage Grotesque","Noto Sans Arabic",system-ui,sans-serif;--fb:"DM Sans","Noto Sans Arabic",system-ui,sans-serif;--fm:"DM Mono","Noto Sans Arabic",ui-monospace,monospace;
+  background-image:radial-gradient(circle at .5mm .5mm,#cfd5de .38mm,transparent .42mm);background-size:5mm 5mm}
+.theme-startup .p-kicker{display:inline-block;background:#ffe14d;color:#111;border:.4mm solid #111;border-radius:99mm;padding:calc(var(--u)*.9mm) calc(var(--u)*3mm);transform:rotate(-1.5deg);letter-spacing:.08em;font-weight:500}
+.theme-startup .p-title{font-weight:800;font-size:calc(var(--u)*25pt);letter-spacing:-.025em;line-height:1}
+.theme-startup .p-sub{color:#111;font-weight:500}
+.theme-startup .p-meta{color:#111}
+.theme-startup .card{border:.5mm solid #111;border-radius:calc(var(--s)*3.2mm);box-shadow:calc(var(--s)*1mm) calc(var(--s)*1mm) 0 #111}
+.theme-startup .av{border:.45mm solid #111;font-weight:800;font-size:calc(var(--s)*8.4pt)}
+.theme-startup .nm{font-weight:800;letter-spacing:-.01em;font-size:calc(var(--s)*9pt)}
+.theme-startup .rl{color:#33363d;font-weight:500}
+.theme-startup .mt{color:#5a5e68}
+.theme-startup .open .card{border-style:dashed;background:#fff9d6;box-shadow:none}
+.theme-startup .open .av{background:#fff;border-style:dashed;font-size:calc(var(--s)*11pt)}
+.theme-startup .stub .card{border-bottom-left-radius:calc(var(--s)*1mm);border-bottom-right-radius:calc(var(--s)*1mm)}
+.theme-startup .more{background:#111;color:#ffe14d;font-weight:700;border-radius:99mm;margin-top:calc(var(--s)*1.4mm);height:calc(var(--s)*4.4mm)}
+.theme-startup .dn{color:#e5195f;font-weight:700}
+.theme-startup .dteam{font-weight:800;font-size:calc(var(--u)*10pt);border-bottom:.5mm solid #111}
+.theme-startup .dteam i{border:.4mm solid #111}
+.theme-startup .drow{border-bottom:.25mm dashed #aeb4bf}
+.theme-startup .drow .nm{font-size:calc(var(--u)*8.6pt)}
+
+</style>
+</head>
+<body>
+<section class="page dir theme-startup" id="page-1" data-scale="1" data-wmm="210" style="--pw:210mm;--ph:297mm;--m:12mm;--u:1;--s:1">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">Tidepool Labs</p><h1 class="p-title" dir="auto">Team directory</h1><p class="p-sub" dir="auto">Who does what · spring plan</p></div>
+<div class="p-meta"></div></header>
+<div class="dcols" style="left:12mm;top:33mm;width:186mm;height:240mm;gap:8mm"><div class="dcol"><h2 class="dteam" style="--team:#ff8fa3"><i></i>Leadership<span>People: 1</span></h2><div class="drow" style="--team:#ff8fa3"><span class="av" aria-hidden="true">MO</span><div class="tx"><div class="nm" dir="auto">Maya Okonkwo</div><div class="rl" dir="auto">Co-founder and CEO</div></div><div class="dl" dir="auto">Lisbon</div></div><h2 class="dteam" style="--team:#74c0fc"><i></i>Engineering<span>People: 5</span></h2><div class="drow" style="--team:#74c0fc"><span class="av" aria-hidden="true">JW</span><div class="tx"><div class="nm" dir="auto">Jonas Weber</div><div class="rl" dir="auto">Co-founder and CTO</div><div class="mg" dir="auto">Reports to Maya Okonkwo</div></div><div class="dl" dir="auto">Berlin</div></div><div class="drow" style="--team:#74c0fc"><span class="av" aria-hidden="true">LF</span><div class="tx"><div class="nm" dir="auto">Lena Fischer</div><div class="rl" dir="auto">Backend engineer</div><div class="mg" dir="auto">Reports to Jonas Weber</div></div><div class="dl" dir="auto">Berlin</div></div><div class="drow" style="--team:#74c0fc"><span class="av" aria-hidden="true">RP</span><div class="tx"><div class="nm" dir="auto">Ravi Patel</div><div class="rl" dir="auto">Frontend engineer</div><div class="mg" dir="auto">Reports to Jonas Weber</div></div><div class="dl" dir="auto">Remote</div></div><div class="drow" style="--team:#74c0fc"><span class="av" aria-hidden="true">SA</span><div class="tx"><div class="nm" dir="auto">Sofia Alves</div><div class="rl" dir="auto">Mobile engineer</div><div class="mg" dir="auto">Reports to Jonas Weber</div></div><div class="dl" dir="auto">Porto</div></div><div class="drow" style="--team:#74c0fc"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Senior backend engineer</div><div class="rl" dir="auto">Open role</div><div class="mg" dir="auto">Reports to Jonas Weber</div></div><div class="dl" dir="auto">Berlin</div></div><h2 class="dteam" style="--team:#ffd43b"><i></i>Product<span>People: 3</span></h2><div class="drow" style="--team:#ffd43b"><span class="av" aria-hidden="true">PN</span><div class="tx"><div class="nm" dir="auto">Priya Nair</div><div class="rl" dir="auto">Head of Product</div><div class="mg" dir="auto">Reports to Maya Okonkwo</div></div><div class="dl" dir="auto">London</div></div><div class="drow" style="--team:#ffd43b"><span class="av" aria-hidden="true">EB</span><div class="tx"><div class="nm" dir="auto">Ella Brooks</div><div class="rl" dir="auto">Product designer</div><div class="mg" dir="auto">Reports to Priya Nair</div></div><div class="dl" dir="auto">London</div></div></div><div class="dcol"><h2 class="dteam" style="--team:#ffd43b"><i></i>Product<span>People: 3</span></h2><div class="drow" style="--team:#ffd43b"><span class="av" aria-hidden="true">KM</span><div class="tx"><div class="nm" dir="auto">Kenji Mori</div><div class="rl" dir="auto">Product analyst</div><div class="mg" dir="auto">Reports to Priya Nair</div></div><div class="dl" dir="auto">Remote</div></div><h2 class="dteam" style="--team:#63e6be"><i></i>Growth<span>People: 3</span></h2><div class="drow" style="--team:#63e6be"><span class="av" aria-hidden="true">TR</span><div class="tx"><div class="nm" dir="auto">Tomás Ribeiro</div><div class="rl" dir="auto">Head of Growth</div><div class="mg" dir="auto">Reports to Maya Okonkwo</div></div><div class="dl" dir="auto">Lisbon</div></div><div class="drow" style="--team:#63e6be"><span class="av" aria-hidden="true">AD</span><div class="tx"><div class="nm" dir="auto">Amara Diallo</div><div class="rl" dir="auto">Marketing lead</div><div class="mg" dir="auto">Reports to Tomás Ribeiro</div></div><div class="dl" dir="auto">Lisbon</div></div><div class="drow" style="--team:#63e6be"><span class="av" aria-hidden="true">NB</span><div class="tx"><div class="nm" dir="auto">Noah Bennett</div><div class="rl" dir="auto">Customer success</div><div class="mg" dir="auto">Reports to Tomás Ribeiro</div></div><div class="dl" dir="auto">London</div></div></div></div>
+<footer class="p-foot"><span></span><p class="p-note" dir="auto">Draft for the all-hands. Names and roles are made up.</p></footer>
+</section>
+<script>(function(){var d=document.documentElement;function fit(){var bad=0;document.querySelectorAll('.page .nm,.page .rl').forEach(function(e){if(e.scrollHeight>e.clientHeight+4)bad++;});var min=9;document.querySelectorAll('.page').forEach(function(p){var r=p.getBoundingClientRect();var t=p.querySelector('.tree,.dcols');if(t){var q=t.getBoundingClientRect();if(q.left<r.left-1||q.top<r.top-1||q.right>r.right+1||q.bottom>r.bottom+1)bad++;}var s=parseFloat(p.getAttribute('data-scale'));if(s&&s<min)min=s;});d.setAttribute('data-fit',bad?'overflow':'ok');d.setAttribute('data-min-scale',min===9?'1':String(min));if(d.getAttribute('data-mode')!=='preview'){var p=document.querySelector('.page');if(p){var w=parseFloat(p.getAttribute('data-wmm'))*96/25.4;document.body.style.setProperty('--zoom',String(Math.max(.25,Math.min(1,(innerWidth-24)/w))));}}}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('resize',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

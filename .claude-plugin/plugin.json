@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "orgchart-md",
+  "displayName": "Orgchart MD",
+  "version": "0.1.0",
+  "description": "Turn a team list into a clear org chart you can print or share. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/orgchart-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/orgchart-md/",
+  "repository": "https://github.com/isatimur/orgchart-md",
+  "license": "MIT",
+  "keywords": ["org-chart", "team", "printable", "agent-skill", "claude-code", "claude-skill"]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "orgchart-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a team list into a clear org chart you can print or share. Install via /plugin marketplace add isatimur/orgchart-md or npx skills add isatimur/orgchart-md.",
+  "plugins": [
+    {
+      "name": "orgchart-md",
+      "source": "./",
+      "description": "orgchart-md skill: a team list → validate → theme previews → a print-ready org chart and team directory.",
+      "homepage": "https://isatimur.github.io/orgchart-md/",
+      "license": "MIT",
+      "keywords": ["org-chart", "team", "printable", "agent-skill"]
+    }
+  ]
+}

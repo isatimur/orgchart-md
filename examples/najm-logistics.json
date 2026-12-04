@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/orgchart-md/main/schema/orgchart-md.schema.json",
+  "title": "نجم للخدمات اللوجستية",
+  "subtitle": "الهيكل التنظيمي · الربع الأول",
+  "footer": "شركة خيالية لغرض المثال فقط.",
+  "theme": "dashboard",
+  "lang": "ar",
+  "people": [
+    { "name": "خالد المنصوري", "role": "الرئيس التنفيذي", "team": "الإدارة العليا", "location": "دبي" },
+    { "name": "ليلى الحداد", "role": "مديرة العمليات", "reports_to": "خالد المنصوري", "team": "العمليات", "location": "دبي" },
+    { "name": "يوسف القاسمي", "role": "مدير المالية", "reports_to": "خالد المنصوري", "team": "المالية", "location": "دبي" },
+    { "name": "سارة العتيبي", "role": "مديرة المبيعات", "reports_to": "خالد المنصوري", "team": "المبيعات", "location": "الرياض" },
+    { "name": "عمر النجار", "role": "مدير التقنية", "reports_to": "خالد المنصوري", "team": "التقنية", "location": "عمّان" },
+    { "name": "هدى الشامي", "role": "مشرفة المستودع", "reports_to": "ليلى الحداد", "team": "العمليات", "location": "دبي" },
+    { "name": "ماجد الرشيدي", "role": "منسق الشحن", "reports_to": "ليلى الحداد", "team": "العمليات", "location": "دبي" },
+    { "name": "نور الدين السقا", "role": "قائد فريق السائقين", "reports_to": "ليلى الحداد", "team": "العمليات", "location": "الشارقة" },
+    { "name": "رنا البغدادي", "role": "محاسبة أولى", "reports_to": "يوسف القاسمي", "team": "المالية", "location": "دبي" },
+    { "name": "طارق الأيوبي", "role": "محلل مالي", "reports_to": "يوسف القاسمي", "team": "المالية", "location": "دبي" },
+    { "name": "دانة الفهد", "role": "مديرة حسابات", "reports_to": "سارة العتيبي", "team": "المبيعات", "location": "الرياض" },
+    { "name": "بدر الحربي", "role": "مندوب مبيعات", "reports_to": "سارة العتيبي", "team": "المبيعات", "location": "جدة" },
+    { "role": "مندوب مبيعات", "reports_to": "سارة العتيبي", "team": "المبيعات", "location": "الدمام", "vacancy": true },
+    { "name": "زياد الخطيب", "role": "مطور برمجيات", "reports_to": "عمر النجار", "team": "التقنية", "location": "عمّان", "dotted_to": "ليلى الحداد" },
+    { "name": "مها السعدي", "role": "مهندسة بيانات", "reports_to": "عمر النجار", "team": "التقنية", "location": "عمّان" },
+    { "name": "كريم الزعبي", "role": "دعم تقني", "reports_to": "عمر النجار", "team": "التقنية", "location": "دبي" }
+  ]
+}

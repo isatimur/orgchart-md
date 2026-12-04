@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-fit="pending" data-mode="chart">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نجم للخدمات اللوجستية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+Arabic:wght@400;600;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8dae0;display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+[data-mode=preview] body{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10mm;padding:10mm}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+[data-mode=preview] .page{zoom:.5}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb);break-after:page;page-break-after:always;box-shadow:0 1px 3px rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.2)}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+@media screen{.page{zoom:var(--zoom,1)}}
+@media print{body{display:block;background:none;padding:0}.page{zoom:1!important;box-shadow:none}}
+.p-head{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:calc(var(--u)*17mm);display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.p-titles{min-width:0}
+.p-kicker{font:600 calc(var(--u)*7.4pt)/1.15 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.6mm)}
+.p-title{font:700 calc(var(--u)*20pt)/1.05 var(--fd);overflow-wrap:anywhere}
+.p-sub{font-size:calc(var(--u)*8.6pt);line-height:1.2;color:var(--muted);margin-top:calc(var(--u)*1.4mm)}
+.p-meta{flex:none;text-align:end;font:500 calc(var(--u)*7.4pt)/1.5 var(--fm);color:var(--muted)}
+.p-meta a{color:inherit;text-underline-offset:.4mm}
+.p-meta span,.p-meta a{display:block}
+.tree{position:absolute}
+.edges{position:absolute;left:0;top:0;overflow:visible;fill:none}
+.e{stroke:var(--edge);stroke-width:calc(var(--s)*.4);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ed{stroke:var(--dot);stroke-width:calc(var(--s)*.5);stroke-dasharray:calc(var(--s)*1.7) calc(var(--s)*1.3);stroke-linecap:round;fill:none}
+.dd{fill:var(--dot)}
+.node{position:absolute}
+.card{position:relative;height:calc(var(--s)*19mm);display:flex;align-items:center;gap:calc(var(--s)*2.2mm);padding:0 calc(var(--s)*2.6mm);background:var(--card);overflow:hidden}
+.av{flex:none;width:calc(var(--s)*10.4mm);height:calc(var(--s)*10.4mm);border-radius:50%;display:grid;place-items:center;overflow:hidden;object-fit:cover;background:var(--team);color:var(--on);font:700 calc(var(--s)*8pt)/1 var(--fd);text-transform:uppercase}
+.tx{min-width:0;flex:1}
+.nm,.rl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nm{font:700 calc(var(--s)*8.6pt)/1.12 var(--fd);-webkit-line-clamp:2}
+.rl{font:400 calc(var(--s)*7pt)/1.2 var(--fb);color:var(--muted);-webkit-line-clamp:2;margin-top:calc(var(--s)*.5mm)}
+.mt,.dn{font:500 calc(var(--s)*6.1pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--s)*.7mm)}
+.dn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.more{display:flex;align-items:center;justify-content:center;height:calc(var(--s)*5.5mm);font:600 calc(var(--s)*6.3pt)/1 var(--fb);text-decoration:none;white-space:nowrap;overflow:hidden}
+.p-foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);height:calc(var(--u)*9mm);display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4mm) calc(var(--u)*4.2mm);list-style:none;font:500 calc(var(--u)*7pt)/1.2 var(--fb);color:var(--ink)}
+.lg{display:flex;align-items:center;gap:calc(var(--u)*1.6mm)}
+.sw{display:block;width:calc(var(--u)*3mm);height:calc(var(--u)*3mm);background:var(--team);border-radius:var(--sw-r)}
+.sw-open{background:transparent;border:.3mm dashed var(--ink)}
+.sw-dot{width:calc(var(--u)*7mm);height:0;background:none;border-top:.5mm dashed var(--dot);border-radius:0}
+.sw-more{background:none;width:auto;height:auto;font-weight:700;color:var(--ink)}
+.p-note{flex:none;max-width:45%;font-size:calc(var(--u)*7pt);color:var(--muted);text-align:end}
+.dcols{position:absolute;display:flex}
+.dcol{flex:1;min-width:0}
+.dteam{display:flex;align-items:center;gap:calc(var(--u)*2mm);height:calc(var(--u)*7mm);margin-top:calc(var(--u)*3mm);font:700 calc(var(--u)*9pt)/1 var(--fd);color:var(--ink)}
+.dcol>.dteam:first-child{margin-top:0}
+.dteam i{display:block;flex:none;width:calc(var(--u)*3.4mm);height:calc(var(--u)*3.4mm);background:var(--team);border-radius:var(--sw-r)}
+.dteam span{margin-inline-start:auto;font:500 calc(var(--u)*6.6pt)/1 var(--fm);color:var(--muted)}
+.drow{display:flex;align-items:center;gap:calc(var(--u)*2.6mm);height:calc(var(--u)*11mm)}
+.drow .av{width:calc(var(--u)*7.6mm);height:calc(var(--u)*7.6mm);font-size:calc(var(--u)*6.2pt)}
+.drow .tx{flex:1}
+.drow .nm{font-size:calc(var(--u)*8.6pt);-webkit-line-clamp:1}
+.drow .rl{font-size:calc(var(--u)*7.1pt);-webkit-line-clamp:1;margin-top:calc(var(--u)*.3mm)}
+.mg{font:500 calc(var(--u)*6.2pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{flex:none;max-width:32%;font:500 calc(var(--u)*6.8pt)/1.2 var(--fm);color:var(--muted);text-align:end;overflow-wrap:anywhere}
+
+.theme-dashboard{--bg:#0a1016;--ink:#e8eef4;--muted:#8fa0b2;--line:#233140;--card:#111a23;--edge:#4a6076;--dot:#fbbf24;--on:#06101a;--sw-r:.4mm;
+  --fd:"Space Grotesk","Noto Sans Arabic",system-ui,sans-serif;--fb:"Space Grotesk","Noto Sans Arabic",system-ui,sans-serif;--fm:"JetBrains Mono","Noto Sans Arabic",ui-monospace,monospace;
+  background-image:radial-gradient(70mm 45mm at 8% 0,rgba(34,211,238,.13),transparent),linear-gradient(#111b25 .2mm,transparent .2mm),linear-gradient(90deg,#111b25 .2mm,transparent .2mm);background-size:auto,6mm 6mm,6mm 6mm}
+.theme-dashboard .p-kicker{color:#22d3ee}
+.theme-dashboard .p-kicker::before{content:"// "}
+.theme-dashboard .p-title{font-weight:700;color:#fff;letter-spacing:-.02em}
+.theme-dashboard .p-sub{color:#8fa0b2}
+.theme-dashboard .p-meta a{color:#22d3ee}
+.theme-dashboard .p-head::after{content:"";position:absolute;inset-inline:0;bottom:calc(var(--u)*-2.4mm);height:.25mm;background:linear-gradient(to right,#22d3ee,#233140 40%)}
+.theme-dashboard:dir(rtl) .p-head::after{background:linear-gradient(to left,#22d3ee,#233140 40%)}
+.theme-dashboard .card{border:.25mm solid #243342;border-radius:calc(var(--s)*1.3mm);box-shadow:0 0 calc(var(--s)*3mm) color-mix(in srgb,var(--team) 24%,transparent);padding-inline-start:calc(var(--s)*3.6mm)}
+.theme-dashboard .card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--s)*1.1mm);background:var(--team)}
+.theme-dashboard .av{background:color-mix(in srgb,var(--team) 16%,#111a23);color:var(--team);border:.35mm solid var(--team);font-family:"JetBrains Mono","Noto Sans Arabic",monospace;font-weight:700}
+.theme-dashboard .nm{font-weight:600;color:#fff}
+.theme-dashboard .rl{color:#a7b5c4}
+.theme-dashboard .mt{color:#6f8296;letter-spacing:.02em}
+.theme-dashboard .open .card{border:.3mm dashed #3a4d60;box-shadow:none;background:#0d151d}
+.theme-dashboard .open .card::before{background:repeating-linear-gradient(135deg,#3a4d60 0 .6mm,transparent .6mm 1.3mm)}
+.theme-dashboard .open .av{background:transparent;border:.3mm dashed #5b7087;color:#8fa0b2}
+.theme-dashboard .stub .card{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.theme-dashboard .more{background:color-mix(in srgb,var(--team) 20%,#0a1016);color:var(--team);border:.25mm solid color-mix(in srgb,var(--team) 55%,#0a1016);border-top:0;font-family:"JetBrains Mono","Noto Sans Arabic",monospace;font-weight:700;border-radius:0 0 calc(var(--s)*1.3mm) calc(var(--s)*1.3mm)}
+.theme-dashboard .dn{color:#fbbf24}
+.theme-dashboard .dteam{color:#fff;font-family:"JetBrains Mono","Noto Sans Arabic",monospace;font-size:calc(var(--u)*8pt);letter-spacing:.04em;border-bottom:.3mm solid var(--team)}
+.theme-dashboard .dteam i{box-shadow:0 0 1.5mm var(--team)}
+.theme-dashboard .drow{border-bottom:.2mm solid #1c2a37}
+.theme-dashboard .drow .nm{font-size:calc(var(--u)*8.6pt)}
+
+</style>
+</head>
+<body>
+<section class="page theme-dashboard" id="page-1" data-scale="1.09" data-wmm="297" style="--pw:297mm;--ph:210mm;--m:12mm;--u:1;--s:1.09">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">الهيكل التنظيمي</p><h1 class="p-title" dir="auto">نجم للخدمات اللوجستية</h1><p class="p-sub" dir="auto">الهيكل التنظيمي · الربع الأول</p></div>
+<div class="p-meta"></div></header>
+<div class="tree" style="left:12mm;top:33mm;width:273mm;height:126.13mm"><svg class="edges" width="273mm" height="126.13mm" viewBox="0 0 273 126.13" aria-hidden="true"><path class="e" d="M140.87 20.75L140.87 26.21M245.7 26.21L36.04 26.21M245.7 26.21L245.7 31.67M175.81 26.21L175.81 31.67M105.92 26.21L105.92 31.67M36.04 26.21L36.04 31.67M268.63 67.7L264.26 67.7M268.63 91.73L264.26 91.73M268.63 115.75L264.26 115.75M268.63 52.42L268.63 115.75M198.74 67.7L194.38 67.7M198.74 91.73L194.38 91.73M198.74 52.42L198.74 91.73M128.86 67.7L124.49 67.7M128.86 91.73L124.49 91.73M128.86 115.75L124.49 115.75M128.86 52.42L128.86 115.75M58.97 67.7L54.6 67.7M58.97 91.73L54.6 91.73M58.97 115.75L54.6 115.75M58.97 52.42L58.97 115.75"/></svg>
+<div class="node" style="left:113.57mm;top:0mm;width:54.6mm;height:20.75mm;--team:#22d3ee"><div class="card"><span class="av" aria-hidden="true">خ</span><div class="tx"><div class="nm" dir="auto">خالد المنصوري</div><div class="rl" dir="auto">الرئيس التنفيذي</div><div class="mt" dir="auto">الإدارة العليا · دبي</div></div></div></div>
+<div class="node" style="left:218.4mm;top:31.67mm;width:54.6mm;height:20.75mm;--team:#a3e635"><div class="card"><span class="av" aria-hidden="true">ل</span><div class="tx"><div class="nm" dir="auto">ليلى الحداد</div><div class="rl" dir="auto">مديرة العمليات</div><div class="mt" dir="auto">العمليات · دبي</div></div></div></div>
+<div class="node" style="left:209.66mm;top:57.33mm;width:54.6mm;height:20.75mm;--team:#a3e635"><div class="card"><span class="av" aria-hidden="true">ه</span><div class="tx"><div class="nm" dir="auto">هدى الشامي</div><div class="rl" dir="auto">مشرفة المستودع</div><div class="mt" dir="auto">العمليات · دبي</div></div></div></div>
+<div class="node" style="left:209.66mm;top:81.35mm;width:54.6mm;height:20.75mm;--team:#a3e635"><div class="card"><span class="av" aria-hidden="true">م</span><div class="tx"><div class="nm" dir="auto">ماجد الرشيدي</div><div class="rl" dir="auto">منسق الشحن</div><div class="mt" dir="auto">العمليات · دبي</div></div></div></div>
+<div class="node" style="left:209.66mm;top:105.38mm;width:54.6mm;height:20.75mm;--team:#a3e635"><div class="card"><span class="av" aria-hidden="true">ن</span><div class="tx"><div class="nm" dir="auto">نور الدين السقا</div><div class="rl" dir="auto">قائد فريق السائقين</div><div class="mt" dir="auto">العمليات · الشارقة</div></div></div></div>
+<div class="node" style="left:148.51mm;top:31.67mm;width:54.6mm;height:20.75mm;--team:#fbbf24"><div class="card"><span class="av" aria-hidden="true">ي</span><div class="tx"><div class="nm" dir="auto">يوسف القاسمي</div><div class="rl" dir="auto">مدير المالية</div><div class="mt" dir="auto">المالية · دبي</div></div></div></div>
+<div class="node" style="left:139.78mm;top:57.33mm;width:54.6mm;height:20.75mm;--team:#fbbf24"><div class="card"><span class="av" aria-hidden="true">ر</span><div class="tx"><div class="nm" dir="auto">رنا البغدادي</div><div class="rl" dir="auto">محاسبة أولى</div><div class="mt" dir="auto">المالية · دبي</div></div></div></div>
+<div class="node" style="left:139.78mm;top:81.35mm;width:54.6mm;height:20.75mm;--team:#fbbf24"><div class="card"><span class="av" aria-hidden="true">ط</span><div class="tx"><div class="nm" dir="auto">طارق الأيوبي</div><div class="rl" dir="auto">محلل مالي</div><div class="mt" dir="auto">المالية · دبي</div></div></div></div>
+<div class="node" style="left:78.62mm;top:31.67mm;width:54.6mm;height:20.75mm;--team:#fb7185"><div class="card"><span class="av" aria-hidden="true">س</span><div class="tx"><div class="nm" dir="auto">سارة العتيبي</div><div class="rl" dir="auto">مديرة المبيعات</div><div class="mt" dir="auto">المبيعات · الرياض</div></div></div></div>
+<div class="node" style="left:69.89mm;top:57.33mm;width:54.6mm;height:20.75mm;--team:#fb7185"><div class="card"><span class="av" aria-hidden="true">د</span><div class="tx"><div class="nm" dir="auto">دانة الفهد</div><div class="rl" dir="auto">مديرة حسابات</div><div class="mt" dir="auto">المبيعات · الرياض</div></div></div></div>
+<div class="node" style="left:69.89mm;top:81.35mm;width:54.6mm;height:20.75mm;--team:#fb7185"><div class="card"><span class="av" aria-hidden="true">ب</span><div class="tx"><div class="nm" dir="auto">بدر الحربي</div><div class="rl" dir="auto">مندوب مبيعات</div><div class="mt" dir="auto">المبيعات · جدة</div></div></div></div>
+<div class="node open" style="left:69.89mm;top:105.38mm;width:54.6mm;height:20.75mm;--team:#fb7185"><div class="card"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">مندوب مبيعات</div><div class="rl" dir="auto">وظيفة شاغرة</div><div class="mt" dir="auto">المبيعات · الدمام</div></div></div></div>
+<div class="node" style="left:8.74mm;top:31.67mm;width:54.6mm;height:20.75mm;--team:#818cf8"><div class="card"><span class="av" aria-hidden="true">ع</span><div class="tx"><div class="nm" dir="auto">عمر النجار</div><div class="rl" dir="auto">مدير التقنية</div><div class="mt" dir="auto">التقنية · عمّان</div></div></div></div>
+<div class="node" style="left:0mm;top:57.33mm;width:54.6mm;height:20.75mm;--team:#818cf8"><div class="card"><span class="av" aria-hidden="true">ز</span><div class="tx"><div class="nm" dir="auto">زياد الخطيب</div><div class="rl" dir="auto">مطور برمجيات</div><div class="dn" dir="auto">ارتباط غير مباشر مع ليلى الحداد</div></div></div></div>
+<div class="node" style="left:0mm;top:81.35mm;width:54.6mm;height:20.75mm;--team:#818cf8"><div class="card"><span class="av" aria-hidden="true">م</span><div class="tx"><div class="nm" dir="auto">مها السعدي</div><div class="rl" dir="auto">مهندسة بيانات</div><div class="mt" dir="auto">التقنية · عمّان</div></div></div></div>
+<div class="node" style="left:0mm;top:105.38mm;width:54.6mm;height:20.75mm;--team:#818cf8"><div class="card"><span class="av" aria-hidden="true">ك</span><div class="tx"><div class="nm" dir="auto">كريم الزعبي</div><div class="rl" dir="auto">دعم تقني</div><div class="mt" dir="auto">التقنية · دبي</div></div></div></div></div>
+<footer class="p-foot"><ul class="legend"><li class="lg" style="--team:#22d3ee"><i class="sw"></i>الإدارة العليا</li><li class="lg" style="--team:#a3e635"><i class="sw"></i>العمليات</li><li class="lg" style="--team:#fbbf24"><i class="sw"></i>المالية</li><li class="lg" style="--team:#fb7185"><i class="sw"></i>المبيعات</li><li class="lg" style="--team:#818cf8"><i class="sw"></i>التقنية</li><li class="lg"><i class="sw sw-open"></i>وظيفة شاغرة</li><li class="lg"><i class="sw sw-dot"></i>ارتباط وظيفي غير مباشر</li></ul><p class="p-note" dir="auto">شركة خيالية لغرض المثال فقط.</p></footer>
+</section>
+<script>(function(){var d=document.documentElement;function fit(){var bad=0;document.querySelectorAll('.page .nm,.page .rl').forEach(function(e){if(e.scrollHeight>e.clientHeight+4)bad++;});var min=9;document.querySelectorAll('.page').forEach(function(p){var r=p.getBoundingClientRect();var t=p.querySelector('.tree,.dcols');if(t){var q=t.getBoundingClientRect();if(q.left<r.left-1||q.top<r.top-1||q.right>r.right+1||q.bottom>r.bottom+1)bad++;}var s=parseFloat(p.getAttribute('data-scale'));if(s&&s<min)min=s;});d.setAttribute('data-fit',bad?'overflow':'ok');d.setAttribute('data-min-scale',min===9?'1':String(min));if(d.getAttribute('data-mode')!=='preview'){var p=document.querySelector('.page');if(p){var w=parseFloat(p.getAttribute('data-wmm'))*96/25.4;document.body.style.setProperty('--zoom',String(Math.max(.25,Math.min(1,(innerWidth-24)/w))));}}}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('resize',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

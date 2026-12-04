@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" data-mode="directory">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hope Street Pantry · Team directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8dae0;display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+[data-mode=preview] body{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10mm;padding:10mm}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+[data-mode=preview] .page{zoom:.5}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb);break-after:page;page-break-after:always;box-shadow:0 1px 3px rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.2)}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+@media screen{.page{zoom:var(--zoom,1)}}
+@media print{body{display:block;background:none;padding:0}.page{zoom:1!important;box-shadow:none}}
+.p-head{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:calc(var(--u)*17mm);display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.p-titles{min-width:0}
+.p-kicker{font:600 calc(var(--u)*7.4pt)/1.15 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.6mm)}
+.p-title{font:700 calc(var(--u)*20pt)/1.05 var(--fd);overflow-wrap:anywhere}
+.p-sub{font-size:calc(var(--u)*8.6pt);line-height:1.2;color:var(--muted);margin-top:calc(var(--u)*1.4mm)}
+.p-meta{flex:none;text-align:end;font:500 calc(var(--u)*7.4pt)/1.5 var(--fm);color:var(--muted)}
+.p-meta a{color:inherit;text-underline-offset:.4mm}
+.p-meta span,.p-meta a{display:block}
+.tree{position:absolute}
+.edges{position:absolute;left:0;top:0;overflow:visible;fill:none}
+.e{stroke:var(--edge);stroke-width:calc(var(--s)*.4);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ed{stroke:var(--dot);stroke-width:calc(var(--s)*.5);stroke-dasharray:calc(var(--s)*1.7) calc(var(--s)*1.3);stroke-linecap:round;fill:none}
+.dd{fill:var(--dot)}
+.node{position:absolute}
+.card{position:relative;height:calc(var(--s)*19mm);display:flex;align-items:center;gap:calc(var(--s)*2.2mm);padding:0 calc(var(--s)*2.6mm);background:var(--card);overflow:hidden}
+.av{flex:none;width:calc(var(--s)*10.4mm);height:calc(var(--s)*10.4mm);border-radius:50%;display:grid;place-items:center;overflow:hidden;object-fit:cover;background:var(--team);color:var(--on);font:700 calc(var(--s)*8pt)/1 var(--fd);text-transform:uppercase}
+.tx{min-width:0;flex:1}
+.nm,.rl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nm{font:700 calc(var(--s)*8.6pt)/1.12 var(--fd);-webkit-line-clamp:2}
+.rl{font:400 calc(var(--s)*7pt)/1.2 var(--fb);color:var(--muted);-webkit-line-clamp:2;margin-top:calc(var(--s)*.5mm)}
+.mt,.dn{font:500 calc(var(--s)*6.1pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--s)*.7mm)}
+.dn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.more{display:flex;align-items:center;justify-content:center;height:calc(var(--s)*5.5mm);font:600 calc(var(--s)*6.3pt)/1 var(--fb);text-decoration:none;white-space:nowrap;overflow:hidden}
+.p-foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);height:calc(var(--u)*9mm);display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4mm) calc(var(--u)*4.2mm);list-style:none;font:500 calc(var(--u)*7pt)/1.2 var(--fb);color:var(--ink)}
+.lg{display:flex;align-items:center;gap:calc(var(--u)*1.6mm)}
+.sw{display:block;width:calc(var(--u)*3mm);height:calc(var(--u)*3mm);background:var(--team);border-radius:var(--sw-r)}
+.sw-open{background:transparent;border:.3mm dashed var(--ink)}
+.sw-dot{width:calc(var(--u)*7mm);height:0;background:none;border-top:.5mm dashed var(--dot);border-radius:0}
+.sw-more{background:none;width:auto;height:auto;font-weight:700;color:var(--ink)}
+.p-note{flex:none;max-width:45%;font-size:calc(var(--u)*7pt);color:var(--muted);text-align:end}
+.dcols{position:absolute;display:flex}
+.dcol{flex:1;min-width:0}
+.dteam{display:flex;align-items:center;gap:calc(var(--u)*2mm);height:calc(var(--u)*7mm);margin-top:calc(var(--u)*3mm);font:700 calc(var(--u)*9pt)/1 var(--fd);color:var(--ink)}
+.dcol>.dteam:first-child{margin-top:0}
+.dteam i{display:block;flex:none;width:calc(var(--u)*3.4mm);height:calc(var(--u)*3.4mm);background:var(--team);border-radius:var(--sw-r)}
+.dteam span{margin-inline-start:auto;font:500 calc(var(--u)*6.6pt)/1 var(--fm);color:var(--muted)}
+.drow{display:flex;align-items:center;gap:calc(var(--u)*2.6mm);height:calc(var(--u)*11mm)}
+.drow .av{width:calc(var(--u)*7.6mm);height:calc(var(--u)*7.6mm);font-size:calc(var(--u)*6.2pt)}
+.drow .tx{flex:1}
+.drow .nm{font-size:calc(var(--u)*8.6pt);-webkit-line-clamp:1}
+.drow .rl{font-size:calc(var(--u)*7.1pt);-webkit-line-clamp:1;margin-top:calc(var(--u)*.3mm)}
+.mg{font:500 calc(var(--u)*6.2pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{flex:none;max-width:32%;font:500 calc(var(--u)*6.8pt)/1.2 var(--fm);color:var(--muted);text-align:end;overflow-wrap:anywhere}
+
+.theme-charity{--bg:#f4f8f1;--ink:#23352a;--muted:#587060;--line:#d4e0d1;--card:#fff;--edge:#7f9d88;--dot:#c4780a;--on:#fff;--sw-r:50%;
+  --fd:"Fraunces","Noto Sans Arabic",Georgia,serif;--fb:"Nunito Sans","Noto Sans Arabic",system-ui,sans-serif;--fm:"Nunito Sans","Noto Sans Arabic",system-ui,sans-serif}
+.theme-charity::before{content:"";position:absolute;inset-inline-end:-34mm;top:-38mm;width:100mm;height:100mm;border-radius:50%;background:#e4eedd}
+.theme-charity::after{content:"";position:absolute;inset-inline-end:14mm;top:7mm;width:9mm;height:9mm;border-radius:50%;background:#f0b429;opacity:.9}
+.theme-charity .p-kicker{color:#a8700a;font-family:"Nunito Sans","Noto Sans Arabic",sans-serif;font-weight:800;letter-spacing:.16em}
+.theme-charity .p-title{font-weight:600;font-size:calc(var(--u)*22pt);color:#1f3b2a;letter-spacing:-.005em}
+.theme-charity .p-sub{color:#587060;font-weight:600}
+.theme-charity .p-head::after{content:"";position:absolute;inset-inline-start:0;bottom:calc(var(--u)*-3mm);width:calc(var(--u)*30mm);height:calc(var(--u)*1.6mm);background:radial-gradient(circle at .8mm .8mm,#f0b429 0 .62mm,transparent .68mm) 0 0/calc(var(--u)*3.2mm) calc(var(--u)*1.6mm) repeat-x}
+.theme-charity .card{border-radius:calc(var(--s)*5mm);box-shadow:0 .5mm 2.2mm rgba(35,53,42,.16);border-inline-start:calc(var(--s)*1.8mm) solid var(--team);padding-inline-start:calc(var(--s)*2.2mm)}
+.theme-charity .av{box-shadow:0 0 0 .45mm #fff,0 0 0 .85mm var(--team);font-weight:800;font-family:"Fraunces","Noto Sans Arabic",serif}
+.theme-charity .card .av{box-shadow:0 0 0 .45mm #fff,0 0 0 .85mm var(--team);font-weight:800;font-family:"Fraunces","Noto Sans Arabic",serif;width:calc(var(--s)*9.8mm);height:calc(var(--s)*9.8mm)}
+.theme-charity .nm{font-weight:700;color:#1f3b2a;font-family:"Nunito Sans","Noto Sans Arabic",sans-serif;font-size:calc(var(--s)*9pt)}
+.theme-charity .rl{color:#4e6556;font-weight:600}
+.theme-charity .mt{color:#7a8f80;font-weight:700;letter-spacing:.02em}
+.theme-charity .open .card{background:#fffaf0;border-inline-start-color:#f0b429;border-top:.35mm dashed #d8b45e;border-inline-end:.35mm dashed #d8b45e;border-bottom:.35mm dashed #d8b45e;box-shadow:none}
+.theme-charity .open .av{background:#fff;color:#a8700a;box-shadow:0 0 0 .4mm #f0b429}
+.theme-charity .stub .card{border-bottom-left-radius:calc(var(--s)*1.2mm);border-bottom-right-radius:calc(var(--s)*1.2mm)}
+.theme-charity .more{background:var(--team);color:#fff;font-weight:800;border-radius:0 0 calc(var(--s)*3mm) calc(var(--s)*3mm)}
+.theme-charity .dn{color:#a8700a;font-weight:700}
+.theme-charity .dteam{font-weight:600;font-size:calc(var(--u)*10.5pt);color:#1f3b2a;border-bottom:.35mm solid var(--team)}
+.theme-charity .drow{border-bottom:.25mm solid #d4e0d1}
+.theme-charity .drow .nm{font-size:calc(var(--u)*8.6pt)}
+
+</style>
+</head>
+<body>
+<section class="page dir theme-charity" id="page-1" data-scale="1" data-wmm="210" style="--pw:210mm;--ph:297mm;--m:12mm;--u:1;--s:1">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">Hope Street Pantry</p><h1 class="p-title" dir="auto">Team directory</h1><p class="p-sub" dir="auto">Our volunteer team</p></div>
+<div class="p-meta"></div></header>
+<div class="dcols" style="left:12mm;top:33mm;width:186mm;height:240mm;gap:8mm"><div class="dcol"><h2 class="dteam" style="--team:#2f6f4e"><i></i>Trustees<span>People: 3</span></h2><div class="drow" style="--team:#2f6f4e"><span class="av" aria-hidden="true">ME</span><div class="tx"><div class="nm" dir="auto">Margaret Ellison</div><div class="rl" dir="auto">Chair of trustees</div></div></div><div class="drow" style="--team:#2f6f4e"><span class="av" aria-hidden="true">AS</span><div class="tx"><div class="nm" dir="auto">Ahmed Siddiqui</div><div class="rl" dir="auto">Pantry coordinator</div><div class="mg" dir="auto">Reports to Margaret Ellison</div></div></div><div class="drow" style="--team:#2f6f4e"><span class="av" aria-hidden="true">BN</span><div class="tx"><div class="nm" dir="auto">Bridget Ng</div><div class="rl" dir="auto">Treasurer</div><div class="mg" dir="auto">Reports to Margaret Ellison</div></div></div><h2 class="dteam" style="--team:#a8700a"><i></i>Sorting<span>People: 5</span></h2><div class="drow" style="--team:#a8700a"><span class="av" aria-hidden="true">FD</span><div class="tx"><div class="nm" dir="auto">Frank Delaney</div><div class="rl" dir="auto">Sorting lead</div><div class="mg" dir="auto">Reports to Ahmed Siddiqui</div></div></div><div class="drow" style="--team:#a8700a"><span class="av" aria-hidden="true">KB</span><div class="tx"><div class="nm" dir="auto">Keisha Brown</div><div class="rl" dir="auto">Sorting volunteer</div><div class="mg" dir="auto">Reports to Frank Delaney</div></div></div><div class="drow" style="--team:#a8700a"><span class="av" aria-hidden="true">OS</span><div class="tx"><div class="nm" dir="auto">Ollie Stevens</div><div class="rl" dir="auto">Sorting volunteer</div><div class="mg" dir="auto">Reports to Frank Delaney</div></div></div><div class="drow" style="--team:#a8700a"><span class="av" aria-hidden="true">MZ</span><div class="tx"><div class="nm" dir="auto">Mei-Ling Zhou</div><div class="rl" dir="auto">Sorting volunteer</div><div class="mg" dir="auto">Reports to Frank Delaney</div></div></div><div class="drow" style="--team:#a8700a"><span class="av" aria-hidden="true">DW</span><div class="tx"><div class="nm" dir="auto">Dot Wilkins</div><div class="rl" dir="auto">Sorting volunteer</div><div class="mg" dir="auto">Reports to Frank Delaney</div></div></div><h2 class="dteam" style="--team:#1f7a8c"><i></i>Welcome<span>People: 4</span></h2><div class="drow" style="--team:#1f7a8c"><span class="av" aria-hidden="true">RH</span><div class="tx"><div class="nm" dir="auto">Rosa Hernandez</div><div class="rl" dir="auto">Welcome desk lead</div><div class="mg" dir="auto">Reports to Ahmed Siddiqui</div></div></div><div class="drow" style="--team:#1f7a8c"><span class="av" aria-hidden="true">IY</span><div class="tx"><div class="nm" dir="auto">Ibrahim Yusuf</div><div class="rl" dir="auto">Welcome volunteer</div><div class="mg" dir="auto">Reports to Rosa Hernandez</div></div></div></div><div class="dcol"><h2 class="dteam" style="--team:#1f7a8c"><i></i>Welcome<span>People: 4</span></h2><div class="drow" style="--team:#1f7a8c"><span class="av" aria-hidden="true">CO</span><div class="tx"><div class="nm" dir="auto">Cathy O&#39;Neill</div><div class="rl" dir="auto">Welcome volunteer</div><div class="mg" dir="auto">Reports to Rosa Hernandez</div></div></div><div class="drow" style="--team:#1f7a8c"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Volunteer coordinator</div><div class="rl" dir="auto">Open role</div><div class="mg" dir="auto">Reports to Ahmed Siddiqui</div></div></div><h2 class="dteam" style="--team:#b8475f"><i></i>Drivers<span>People: 4</span></h2><div class="drow" style="--team:#b8475f"><span class="av" aria-hidden="true">SK</span><div class="tx"><div class="nm" dir="auto">Stan Kowalski</div><div class="rl" dir="auto">Driver lead</div><div class="mg" dir="auto">Reports to Ahmed Siddiqui</div></div></div><div class="drow" style="--team:#b8475f"><span class="av" aria-hidden="true">PS</span><div class="tx"><div class="nm" dir="auto">Priti Shah</div><div class="rl" dir="auto">Saturday driver</div><div class="mg" dir="auto">Reports to Stan Kowalski</div></div></div><div class="drow" style="--team:#b8475f"><span class="av" aria-hidden="true">JA</span><div class="tx"><div class="nm" dir="auto">Joe Armitage</div><div class="rl" dir="auto">Saturday driver</div><div class="mg" dir="auto">Reports to Stan Kowalski</div></div></div><div class="drow" style="--team:#b8475f"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Weekday driver</div><div class="rl" dir="auto">Open role</div><div class="mg" dir="auto">Reports to Stan Kowalski</div></div></div></div></div>
+<footer class="p-foot"><span></span><p class="p-note" dir="auto">Every role is unpaid. Thank you to everyone on this page.</p></footer>
+</section>
+<script>(function(){var d=document.documentElement;function fit(){var bad=0;document.querySelectorAll('.page .nm,.page .rl').forEach(function(e){if(e.scrollHeight>e.clientHeight+4)bad++;});var min=9;document.querySelectorAll('.page').forEach(function(p){var r=p.getBoundingClientRect();var t=p.querySelector('.tree,.dcols');if(t){var q=t.getBoundingClientRect();if(q.left<r.left-1||q.top<r.top-1||q.right>r.right+1||q.bottom>r.bottom+1)bad++;}var s=parseFloat(p.getAttribute('data-scale'));if(s&&s<min)min=s;});d.setAttribute('data-fit',bad?'overflow':'ok');d.setAttribute('data-min-scale',min===9?'1':String(min));if(d.getAttribute('data-mode')!=='preview'){var p=document.querySelector('.page');if(p){var w=parseFloat(p.getAttribute('data-wmm'))*96/25.4;document.body.style.setProperty('--zoom',String(Math.max(.25,Math.min(1,(innerWidth-24)/w))));}}}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('resize',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

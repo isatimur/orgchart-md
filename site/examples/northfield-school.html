@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" data-mode="chart">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfield Primary School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8dae0;display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+[data-mode=preview] body{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10mm;padding:10mm}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+[data-mode=preview] .page{zoom:.5}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb);break-after:page;page-break-after:always;box-shadow:0 1px 3px rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.2)}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+@media screen{.page{zoom:var(--zoom,1)}}
+@media print{body{display:block;background:none;padding:0}.page{zoom:1!important;box-shadow:none}}
+.p-head{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:calc(var(--u)*17mm);display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.p-titles{min-width:0}
+.p-kicker{font:600 calc(var(--u)*7.4pt)/1.15 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.6mm)}
+.p-title{font:700 calc(var(--u)*20pt)/1.05 var(--fd);overflow-wrap:anywhere}
+.p-sub{font-size:calc(var(--u)*8.6pt);line-height:1.2;color:var(--muted);margin-top:calc(var(--u)*1.4mm)}
+.p-meta{flex:none;text-align:end;font:500 calc(var(--u)*7.4pt)/1.5 var(--fm);color:var(--muted)}
+.p-meta a{color:inherit;text-underline-offset:.4mm}
+.p-meta span,.p-meta a{display:block}
+.tree{position:absolute}
+.edges{position:absolute;left:0;top:0;overflow:visible;fill:none}
+.e{stroke:var(--edge);stroke-width:calc(var(--s)*.4);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ed{stroke:var(--dot);stroke-width:calc(var(--s)*.5);stroke-dasharray:calc(var(--s)*1.7) calc(var(--s)*1.3);stroke-linecap:round;fill:none}
+.dd{fill:var(--dot)}
+.node{position:absolute}
+.card{position:relative;height:calc(var(--s)*19mm);display:flex;align-items:center;gap:calc(var(--s)*2.2mm);padding:0 calc(var(--s)*2.6mm);background:var(--card);overflow:hidden}
+.av{flex:none;width:calc(var(--s)*10.4mm);height:calc(var(--s)*10.4mm);border-radius:50%;display:grid;place-items:center;overflow:hidden;object-fit:cover;background:var(--team);color:var(--on);font:700 calc(var(--s)*8pt)/1 var(--fd);text-transform:uppercase}
+.tx{min-width:0;flex:1}
+.nm,.rl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nm{font:700 calc(var(--s)*8.6pt)/1.12 var(--fd);-webkit-line-clamp:2}
+.rl{font:400 calc(var(--s)*7pt)/1.2 var(--fb);color:var(--muted);-webkit-line-clamp:2;margin-top:calc(var(--s)*.5mm)}
+.mt,.dn{font:500 calc(var(--s)*6.1pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--s)*.7mm)}
+.dn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.more{display:flex;align-items:center;justify-content:center;height:calc(var(--s)*5.5mm);font:600 calc(var(--s)*6.3pt)/1 var(--fb);text-decoration:none;white-space:nowrap;overflow:hidden}
+.p-foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);height:calc(var(--u)*9mm);display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4mm) calc(var(--u)*4.2mm);list-style:none;font:500 calc(var(--u)*7pt)/1.2 var(--fb);color:var(--ink)}
+.lg{display:flex;align-items:center;gap:calc(var(--u)*1.6mm)}
+.sw{display:block;width:calc(var(--u)*3mm);height:calc(var(--u)*3mm);background:var(--team);border-radius:var(--sw-r)}
+.sw-open{background:transparent;border:.3mm dashed var(--ink)}
+.sw-dot{width:calc(var(--u)*7mm);height:0;background:none;border-top:.5mm dashed var(--dot);border-radius:0}
+.sw-more{background:none;width:auto;height:auto;font-weight:700;color:var(--ink)}
+.p-note{flex:none;max-width:45%;font-size:calc(var(--u)*7pt);color:var(--muted);text-align:end}
+.dcols{position:absolute;display:flex}
+.dcol{flex:1;min-width:0}
+.dteam{display:flex;align-items:center;gap:calc(var(--u)*2mm);height:calc(var(--u)*7mm);margin-top:calc(var(--u)*3mm);font:700 calc(var(--u)*9pt)/1 var(--fd);color:var(--ink)}
+.dcol>.dteam:first-child{margin-top:0}
+.dteam i{display:block;flex:none;width:calc(var(--u)*3.4mm);height:calc(var(--u)*3.4mm);background:var(--team);border-radius:var(--sw-r)}
+.dteam span{margin-inline-start:auto;font:500 calc(var(--u)*6.6pt)/1 var(--fm);color:var(--muted)}
+.drow{display:flex;align-items:center;gap:calc(var(--u)*2.6mm);height:calc(var(--u)*11mm)}
+.drow .av{width:calc(var(--u)*7.6mm);height:calc(var(--u)*7.6mm);font-size:calc(var(--u)*6.2pt)}
+.drow .tx{flex:1}
+.drow .nm{font-size:calc(var(--u)*8.6pt);-webkit-line-clamp:1}
+.drow .rl{font-size:calc(var(--u)*7.1pt);-webkit-line-clamp:1;margin-top:calc(var(--u)*.3mm)}
+.mg{font:500 calc(var(--u)*6.2pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{flex:none;max-width:32%;font:500 calc(var(--u)*6.8pt)/1.2 var(--fm);color:var(--muted);text-align:end;overflow-wrap:anywhere}
+
+.theme-corporate{--bg:#fff;--ink:#0f1b2d;--muted:#566377;--line:#dde3ea;--card:#fff;--edge:#8793a5;--dot:#1d4ed8;--on:#fff;--sw-r:.5mm;
+  --fd:"IBM Plex Sans","Noto Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans","Noto Sans Arabic",system-ui,sans-serif;--fm:"IBM Plex Mono","Noto Sans Arabic",ui-monospace,monospace}
+.theme-corporate .p-kicker{color:#1d4ed8}
+.theme-corporate .p-title{font-weight:600;letter-spacing:-.01em;color:#0f1b2d}
+.theme-corporate .p-head::before{content:"";position:absolute;inset-inline-start:0;bottom:calc(var(--u)*-2.4mm);width:calc(var(--u)*26mm);height:.7mm;background:#1d4ed8;z-index:1}
+.theme-corporate .p-head::after{content:"";position:absolute;inset-inline:0;bottom:calc(var(--u)*-2.4mm);height:.7mm;background:#dde3ea}
+.theme-corporate .card{border:.25mm solid #d5dce5;border-radius:calc(var(--s)*1.4mm);box-shadow:0 .3mm 1mm rgba(15,27,45,.12);padding-top:calc(var(--s)*1.2mm)}
+.theme-corporate .card::before{content:"";position:absolute;inset:0 0 auto 0;height:calc(var(--s)*1.4mm);background:var(--team)}
+.theme-corporate .nm{font-weight:600;color:#0f1b2d}
+.theme-corporate .rl{color:#4a5668}
+.theme-corporate .mt{color:#7a8798;font-weight:500}
+.theme-corporate .av{font-family:"IBM Plex Mono","Noto Sans Arabic",monospace;font-weight:500}
+.theme-corporate .open .card{border:.3mm dashed #8793a5;background:#f6f8fb;box-shadow:none}
+.theme-corporate .open .card::before{background:repeating-linear-gradient(135deg,#c5cdd9 0 .7mm,transparent .7mm 1.5mm)}
+.theme-corporate .open .av{background:transparent;border:.3mm dashed #8793a5;color:#566377}
+.theme-corporate .stub .card{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.theme-corporate .more{background:var(--team);color:#fff;font-weight:600;border-radius:0 0 calc(var(--s)*1.4mm) calc(var(--s)*1.4mm)}
+.theme-corporate .dn{color:#1d4ed8}
+.theme-corporate .dteam{border-bottom:.35mm solid var(--team);color:#0f1b2d}
+.theme-corporate .dteam i{border-radius:.5mm}
+.theme-corporate .drow .nm{font-weight:600}
+
+</style>
+</head>
+<body>
+<section class="page theme-corporate" id="page-1" data-scale="0.92" data-wmm="297" style="--pw:297mm;--ph:210mm;--m:12mm;--u:1;--s:0.92">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">Organisation chart</p><h1 class="p-title" dir="auto">Northfield Primary School</h1><p class="p-sub" dir="auto">Staff structure · autumn term</p></div>
+<div class="p-meta"><span>Page 1 of 2</span></div></header>
+<div class="tree" style="left:33.64mm;top:33mm;width:229.73mm;height:153mm"><svg class="edges" width="229.73mm" height="153mm" viewBox="0 0 229.73 153" aria-hidden="true"><path class="e" d="M130.95 17.46L130.95 22.05M81.78 22.05L180.11 22.05M81.78 22.05L81.78 26.65M180.11 22.05L180.11 26.65M81.78 44.11L81.78 48.7M22.97 48.7L140.59 48.7M22.97 48.7L22.97 53.3M81.78 48.7L81.78 53.3M140.59 48.7L140.59 53.3M3.68 83.62L7.35 83.62M3.68 103.84L7.35 103.84M3.68 70.76L3.68 103.84M62.49 83.62L66.16 83.62M62.49 103.84L66.16 103.84M62.49 70.76L62.49 103.84M121.3 83.62L124.97 83.62M121.3 103.84L124.97 103.84M121.3 124.05L124.97 124.05M121.3 144.27L124.97 144.27M121.3 70.76L121.3 144.27M180.11 35.38L183.78 35.38M180.11 26.65L180.11 35.38"/></svg>
+<div class="node" style="left:107.97mm;top:0mm;width:45.95mm;height:17.46mm;--team:#1d4ed8"><div class="card"><span class="av" aria-hidden="true">EW</span><div class="tx"><div class="nm" dir="auto">Eleanor Whitcombe</div><div class="rl" dir="auto">Head Teacher</div><div class="mt" dir="auto">Leadership · Main office</div></div></div></div>
+<div class="node" style="left:58.81mm;top:26.65mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">HO</span><div class="tx"><div class="nm" dir="auto">Hannah Oyelaran</div><div class="rl" dir="auto">School Business Manager</div><div class="mt" dir="auto">Operations · Main office</div></div></div></div>
+<div class="node" style="left:0mm;top:53.3mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">PG</span><div class="tx"><div class="nm" dir="auto">Patricia Gomes</div><div class="rl" dir="auto">Office Manager</div><div class="mt" dir="auto">Operations · Main office</div></div></div></div>
+<div class="node" style="left:7.35mm;top:74.89mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">DM</span><div class="tx"><div class="nm" dir="auto">Dev Malhotra</div><div class="rl" dir="auto">Receptionist</div><div class="mt" dir="auto">Operations · Main office</div></div></div></div>
+<div class="node" style="left:7.35mm;top:95.11mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">SR</span><div class="tx"><div class="nm" dir="auto">Sunita Rao</div><div class="rl" dir="auto">Finance assistant</div><div class="mt" dir="auto">Operations · Main office</div></div></div></div>
+<div class="node" style="left:58.81mm;top:53.3mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">CB</span><div class="tx"><div class="nm" dir="auto">Colm Brennan</div><div class="rl" dir="auto">Site Manager</div><div class="mt" dir="auto">Operations · Site</div></div></div></div>
+<div class="node" style="left:66.16mm;top:74.89mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">WB</span><div class="tx"><div class="nm" dir="auto">Willem de Boer</div><div class="rl" dir="auto">Caretaker</div><div class="mt" dir="auto">Operations · Site</div></div></div></div>
+<div class="node" style="left:66.16mm;top:95.11mm;width:45.95mm;height:17.46mm;--team:#b45309"><div class="card"><span class="av" aria-hidden="true">AK</span><div class="tx"><div class="nm" dir="auto">Agnes Kowal</div><div class="rl" dir="auto">Cleaner</div><div class="mt" dir="auto">Operations · Site</div></div></div></div>
+<div class="node" style="left:117.62mm;top:53.3mm;width:45.95mm;height:17.46mm;--team:#0369a1"><div class="card"><span class="av" aria-hidden="true">RP</span><div class="tx"><div class="nm" dir="auto">Rhiannon Price</div><div class="rl" dir="auto">Catering Manager</div><div class="mt" dir="auto">Catering · Kitchen</div></div></div></div>
+<div class="node" style="left:124.97mm;top:74.89mm;width:45.95mm;height:17.46mm;--team:#0369a1"><div class="card"><span class="av" aria-hidden="true">OB</span><div class="tx"><div class="nm" dir="auto">Olu Bankole</div><div class="rl" dir="auto">Cook</div><div class="mt" dir="auto">Catering · Kitchen</div></div></div></div>
+<div class="node" style="left:124.97mm;top:95.11mm;width:45.95mm;height:17.46mm;--team:#0369a1"><div class="card"><span class="av" aria-hidden="true">SI</span><div class="tx"><div class="nm" dir="auto">Sandra Ito</div><div class="rl" dir="auto">Kitchen assistant</div><div class="mt" dir="auto">Catering · Kitchen</div></div></div></div>
+<div class="node" style="left:124.97mm;top:115.32mm;width:45.95mm;height:17.46mm;--team:#0369a1"><div class="card"><span class="av" aria-hidden="true">BH</span><div class="tx"><div class="nm" dir="auto">Bill Hargreaves</div><div class="rl" dir="auto">Lunchtime supervisor</div><div class="mt" dir="auto">Catering · Playground</div></div></div></div>
+<div class="node open" style="left:124.97mm;top:135.54mm;width:45.95mm;height:17.46mm;--team:#0369a1"><div class="card"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Lunchtime supervisor</div><div class="rl" dir="auto">Open role</div><div class="mt" dir="auto">Catering · Playground</div></div></div></div>
+<div class="node stub" style="left:183.78mm;top:26.65mm;width:45.95mm;height:22.51mm;--team:#1d4ed8"><div class="card"><span class="av" aria-hidden="true">SA</span><div class="tx"><div class="nm" dir="auto">Samuel Adeyemi</div><div class="rl" dir="auto">Deputy Head</div><div class="mt" dir="auto">Leadership · Main office</div></div></div><a class="more" href="#page-2">26 more · page 2 →</a></div></div>
+<footer class="p-foot"><ul class="legend"><li class="lg" style="--team:#1d4ed8"><i class="sw"></i>Leadership</li><li class="lg" style="--team:#b45309"><i class="sw"></i>Operations</li><li class="lg" style="--team:#0369a1"><i class="sw"></i>Catering</li><li class="lg"><i class="sw sw-open"></i>Open role</li><li class="lg"><i class="sw sw-more">→</i>Continues on another page</li></ul><p class="p-note" dir="auto">A made-up school, for the example.</p></footer>
+</section>
+<section class="page theme-corporate" id="page-2" data-scale="0.79" data-wmm="297" style="--pw:297mm;--ph:210mm;--m:12mm;--u:1;--s:0.79">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">Northfield Primary School</p><h1 class="p-title" dir="auto">Samuel Adeyemi</h1><p class="p-sub" dir="auto">Deputy Head · Leadership</p></div>
+<div class="p-meta"><span>Page 2 of 2</span><a href="#page-1">Continued from page 1</a></div></header>
+<div class="tree" style="left:24.68mm;top:33mm;width:247.64mm;height:153mm"><svg class="edges" width="247.64mm" height="153mm" viewBox="0 0 247.64 153" aria-hidden="true"><path class="e" d="M114.55 14.98L114.55 18.93M49.29 18.93L179.81 18.93M49.29 18.93L49.29 22.87M179.81 18.93L179.81 22.87M49.29 37.86L49.29 41.8M19.72 41.8L78.87 41.8M19.72 41.8L19.72 45.74M78.87 41.8L78.87 45.74M3.15 71.77L6.31 71.77M3.15 89.12L6.31 89.12M3.15 106.47L6.31 106.47M3.15 123.82L6.31 123.82M3.15 141.17L6.31 141.17M3.15 60.73L3.15 141.17M78.87 60.73L78.87 64.67M53.63 64.67L104.1 64.67M53.63 64.67L53.63 68.61M104.1 64.67L104.1 68.61M53.63 76.11L56.78 76.11M53.63 93.46L56.78 93.46M53.63 110.81L56.78 110.81M53.63 128.16L56.78 128.16M53.63 145.51L56.78 145.51M53.63 68.61L53.63 145.51M104.1 76.11L107.26 76.11M104.1 93.46L107.26 93.46M104.1 110.81L107.26 110.81M104.1 128.16L107.26 128.16M104.1 68.61L104.1 128.16M179.81 37.86L179.81 41.8M154.58 41.8L205.05 41.8M154.58 41.8L154.58 45.74M205.05 41.8L205.05 45.74M154.58 53.23L157.73 53.23M154.58 70.59L157.73 70.59M154.58 87.94L157.73 87.94M154.58 105.29L157.73 105.29M154.58 45.74L154.58 105.29M205.05 53.23L208.21 53.23M205.05 70.59L208.21 70.59M205.05 87.94L208.21 87.94M205.05 105.29L208.21 105.29M205.05 45.74L205.05 105.29"/></svg>
+<div class="node" style="left:94.84mm;top:0mm;width:39.43mm;height:14.98mm;--team:#1d4ed8"><div class="card"><span class="av" aria-hidden="true">SA</span><div class="tx"><div class="nm" dir="auto">Samuel Adeyemi</div><div class="rl" dir="auto">Deputy Head</div><div class="mt" dir="auto">Leadership · Main office</div></div></div></div>
+<div class="node" style="left:29.57mm;top:22.87mm;width:39.43mm;height:14.98mm;--team:#1d4ed8"><div class="card"><span class="av" aria-hidden="true">GL</span><div class="tx"><div class="nm" dir="auto">Grace Lindqvist</div><div class="rl" dir="auto">Assistant Head: Curriculum</div><div class="mt" dir="auto">Leadership · Room 12</div></div></div></div>
+<div class="node" style="left:0mm;top:45.74mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">TM</span><div class="tx"><div class="nm" dir="auto">Tessa Marlow</div><div class="rl" dir="auto">Key Stage 1 Lead</div><div class="mt" dir="auto">Teaching · Infants</div></div></div></div>
+<div class="node" style="left:6.31mm;top:64.28mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">IC</span><div class="tx"><div class="nm" dir="auto">Ines Carvalho</div><div class="rl" dir="auto">Reception teacher</div><div class="mt" dir="auto">Teaching · Infants</div></div></div></div>
+<div class="node" style="left:6.31mm;top:81.63mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">AF</span><div class="tx"><div class="nm" dir="auto">Amelia Frost</div><div class="rl" dir="auto">Year 1 teacher</div><div class="mt" dir="auto">Teaching · Infants</div></div></div></div>
+<div class="node" style="left:6.31mm;top:98.98mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">DO</span><div class="tx"><div class="nm" dir="auto">Daniel Okafor</div><div class="rl" dir="auto">Year 1 teacher</div><div class="mt" dir="auto">Teaching · Infants</div></div></div></div>
+<div class="node" style="left:6.31mm;top:116.33mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">RM</span><div class="tx"><div class="nm" dir="auto">Rosa Mendes</div><div class="rl" dir="auto">Year 2 teacher</div><div class="mt" dir="auto">Teaching · Infants</div></div></div></div>
+<div class="node" style="left:6.31mm;top:133.68mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">CR</span><div class="tx"><div class="nm" dir="auto">Callum Reid</div><div class="rl" dir="auto">Year 2 teacher</div><div class="mt" dir="auto">Teaching · Infants</div></div></div></div>
+<div class="node" style="left:59.15mm;top:45.74mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">OP</span><div class="tx"><div class="nm" dir="auto">Owen Pritchard</div><div class="rl" dir="auto">Key Stage 2 Lead</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:56.78mm;top:68.61mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">NH</span><div class="tx"><div class="nm" dir="auto">Nadia Hussain</div><div class="rl" dir="auto">Year 3 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:56.78mm;top:85.96mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">PL</span><div class="tx"><div class="nm" dir="auto">Peter Lowe</div><div class="rl" dir="auto">Year 3 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:56.78mm;top:103.31mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">FG</span><div class="tx"><div class="nm" dir="auto">Fiona Gallagher</div><div class="rl" dir="auto">Year 4 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:56.78mm;top:120.66mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">YK</span><div class="tx"><div class="nm" dir="auto">Yusuf Karim</div><div class="rl" dir="auto">Year 4 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:56.78mm;top:138.02mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">BA</span><div class="tx"><div class="nm" dir="auto">Beth Aldous</div><div class="rl" dir="auto">Year 5 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:107.26mm;top:68.61mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">LO</span><div class="tx"><div class="nm" dir="auto">Liam O&#39;Rourke</div><div class="rl" dir="auto">Year 5 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:107.26mm;top:85.96mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">CT</span><div class="tx"><div class="nm" dir="auto">Chloe Tran</div><div class="rl" dir="auto">Year 6 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:107.26mm;top:103.31mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av" aria-hidden="true">GM</span><div class="tx"><div class="nm" dir="auto">Gareth Mills</div><div class="rl" dir="auto">Year 6 teacher</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node open" style="left:107.26mm;top:120.66mm;width:39.43mm;height:14.98mm;--team:#be123c"><div class="card"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Year 6 teacher (maternity cover)</div><div class="rl" dir="auto">Open role</div><div class="mt" dir="auto">Teaching · Juniors</div></div></div></div>
+<div class="node" style="left:160.1mm;top:22.87mm;width:39.43mm;height:14.98mm;--team:#0f766e"><div class="card"><span class="av" aria-hidden="true">MD</span><div class="tx"><div class="nm" dir="auto">Marcus Doyle</div><div class="rl" dir="auto">Assistant Head: Inclusion</div><div class="mt" dir="auto">Inclusion · Room 3</div></div></div></div>
+<div class="node" style="left:157.73mm;top:45.74mm;width:39.43mm;height:14.98mm;--team:#0f766e"><div class="card"><span class="av" aria-hidden="true">JW</span><div class="tx"><div class="nm" dir="auto">Jade Whitfield</div><div class="rl" dir="auto">Learning mentor</div><div class="dn" dir="auto">Dotted line to Eleanor Whitcombe</div></div></div></div>
+<div class="node" style="left:157.73mm;top:63.09mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">MS</span><div class="tx"><div class="nm" dir="auto">Mia Sorensen</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Infants</div></div></div></div>
+<div class="node" style="left:157.73mm;top:80.44mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">AB</span><div class="tx"><div class="nm" dir="auto">Arjun Bhatt</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Infants</div></div></div></div>
+<div class="node" style="left:157.73mm;top:97.79mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">KL</span><div class="tx"><div class="nm" dir="auto">Keira Lloyd</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Infants</div></div></div></div>
+<div class="node" style="left:208.21mm;top:45.74mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">TE</span><div class="tx"><div class="nm" dir="auto">Tom Everett</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Juniors</div></div></div></div>
+<div class="node" style="left:208.21mm;top:63.09mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">ZF</span><div class="tx"><div class="nm" dir="auto">Zainab Farouk</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Juniors</div></div></div></div>
+<div class="node" style="left:208.21mm;top:80.44mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">LH</span><div class="tx"><div class="nm" dir="auto">Lucy Han</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Juniors</div></div></div></div>
+<div class="node" style="left:208.21mm;top:97.79mm;width:39.43mm;height:14.98mm;--team:#15803d"><div class="card"><span class="av" aria-hidden="true">DP</span><div class="tx"><div class="nm" dir="auto">Dina Petrova</div><div class="rl" dir="auto">Teaching assistant</div><div class="mt" dir="auto">Support · Juniors</div></div></div></div></div>
+<footer class="p-foot"><ul class="legend"><li class="lg" style="--team:#1d4ed8"><i class="sw"></i>Leadership</li><li class="lg" style="--team:#0f766e"><i class="sw"></i>Inclusion</li><li class="lg" style="--team:#be123c"><i class="sw"></i>Teaching</li><li class="lg" style="--team:#15803d"><i class="sw"></i>Support</li><li class="lg"><i class="sw sw-open"></i>Open role</li><li class="lg"><i class="sw sw-dot"></i>Dotted-line report</li></ul><p class="p-note" dir="auto">A made-up school, for the example.</p></footer>
+</section>
+<script>(function(){var d=document.documentElement;function fit(){var bad=0;document.querySelectorAll('.page .nm,.page .rl').forEach(function(e){if(e.scrollHeight>e.clientHeight+4)bad++;});var min=9;document.querySelectorAll('.page').forEach(function(p){var r=p.getBoundingClientRect();var t=p.querySelector('.tree,.dcols');if(t){var q=t.getBoundingClientRect();if(q.left<r.left-1||q.top<r.top-1||q.right>r.right+1||q.bottom>r.bottom+1)bad++;}var s=parseFloat(p.getAttribute('data-scale'));if(s&&s<min)min=s;});d.setAttribute('data-fit',bad?'overflow':'ok');d.setAttribute('data-min-scale',min===9?'1':String(min));if(d.getAttribute('data-mode')!=='preview'){var p=document.querySelector('.page');if(p){var w=parseFloat(p.getAttribute('data-wmm'))*96/25.4;document.body.style.setProperty('--zoom',String(Math.max(.25,Math.min(1,(innerWidth-24)/w))));}}}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('resize',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

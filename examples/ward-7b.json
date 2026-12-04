@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/orgchart-md/main/schema/orgchart-md.schema.json",
+  "title": "Ward 7B · Medical Ward",
+  "subtitle": "Reporting lines and shift teams",
+  "footer": "A made-up ward, for the example. Vacancies are open roles.",
+  "theme": "government",
+  "wrap": 5,
+  "people": [
+    { "name": "Dr Imogen Hartley", "role": "Consultant, clinical lead", "team": "Medical" },
+    { "name": "Beatrice Okoye", "role": "Ward Manager", "reports_to": "Dr Imogen Hartley", "team": "Nursing leadership" },
+    { "name": "Callum Reyes", "role": "Deputy Ward Manager", "reports_to": "Beatrice Okoye", "team": "Nursing leadership" },
+    { "name": "Nina Haddad", "role": "Ward Clerk", "reports_to": "Beatrice Okoye", "team": "Ward support" },
+    { "name": "Tobias Ford", "role": "Ward Pharmacist", "reports_to": "Dr Imogen Hartley", "team": "Allied health", "dotted_to": "Beatrice Okoye" },
+    { "name": "Yan Mei Lau", "role": "Physiotherapist", "reports_to": "Dr Imogen Hartley", "team": "Allied health" },
+    { "name": "Ruth Abara", "role": "Senior Nurse, early shift", "reports_to": "Callum Reyes", "team": "Early shift" },
+    { "name": "Keith Morgan", "role": "Staff nurse", "reports_to": "Ruth Abara", "team": "Early shift" },
+    { "name": "Ana Popescu", "role": "Staff nurse", "reports_to": "Ruth Abara", "team": "Early shift" },
+    { "name": "Femi Adewale", "role": "Healthcare assistant", "reports_to": "Ruth Abara", "team": "Early shift" },
+    { "name": "Sally Brandt", "role": "Healthcare assistant", "reports_to": "Ruth Abara", "team": "Early shift" },
+    { "role": "Staff nurse", "reports_to": "Ruth Abara", "team": "Early shift", "vacancy": true },
+    { "name": "Omar Rahman", "role": "Senior Nurse, late shift", "reports_to": "Callum Reyes", "team": "Late shift" },
+    { "name": "Josie Whelan", "role": "Staff nurse", "reports_to": "Omar Rahman", "team": "Late shift" },
+    { "name": "Dariusz Nowak", "role": "Staff nurse", "reports_to": "Omar Rahman", "team": "Late shift" },
+    { "name": "Aisha Bello", "role": "Healthcare assistant", "reports_to": "Omar Rahman", "team": "Late shift" },
+    { "name": "Hugh Pemberton", "role": "Healthcare assistant", "reports_to": "Omar Rahman", "team": "Late shift" },
+    { "name": "Lorna Fitch", "role": "Senior Nurse, night shift", "reports_to": "Callum Reyes", "team": "Night shift" },
+    { "name": "Vikram Joshi", "role": "Staff nurse", "reports_to": "Lorna Fitch", "team": "Night shift" },
+    { "name": "Elena Marin", "role": "Staff nurse", "reports_to": "Lorna Fitch", "team": "Night shift" },
+    { "role": "Staff nurse", "reports_to": "Lorna Fitch", "team": "Night shift", "vacancy": true },
+    { "name": "Patrick Dunne", "role": "Healthcare assistant", "reports_to": "Lorna Fitch", "team": "Night shift" },
+    { "role": "Healthcare assistant", "reports_to": "Lorna Fitch", "team": "Night shift", "vacancy": true }
+  ]
+}

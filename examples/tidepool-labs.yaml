@@ -1,0 +1,66 @@
+# A 12-person startup. Fictional.
+title: Tidepool Labs
+subtitle: Who does what · spring plan
+footer: Draft for the all-hands. Names and roles are made up.
+theme: startup
+people:
+  - name: Maya Okonkwo
+    role: Co-founder and CEO
+    team: Leadership
+    location: Lisbon
+  - name: Jonas Weber
+    role: Co-founder and CTO
+    reports_to: Maya Okonkwo
+    team: Engineering
+    location: Berlin
+  - name: Priya Nair
+    role: Head of Product
+    reports_to: Maya Okonkwo
+    team: Product
+    location: London
+  - name: Tomás Ribeiro
+    role: Head of Growth
+    reports_to: Maya Okonkwo
+    team: Growth
+    location: Lisbon
+  - name: Lena Fischer
+    role: Backend engineer
+    reports_to: Jonas Weber
+    team: Engineering
+    location: Berlin
+  - name: Ravi Patel
+    role: Frontend engineer
+    reports_to: Jonas Weber
+    team: Engineering
+    location: Remote
+  - name: Sofia Alves
+    role: Mobile engineer
+    reports_to: Jonas Weber
+    team: Engineering
+    location: Porto
+  - role: Senior backend engineer
+    reports_to: Jonas Weber
+    team: Engineering
+    location: Berlin
+    vacancy: true
+  - name: Ella Brooks
+    role: Product designer
+    reports_to: Priya Nair
+    team: Product
+    location: London
+    dotted_to: Tomás Ribeiro
+  - name: Kenji Mori
+    role: Product analyst
+    reports_to: Priya Nair
+    team: Product
+    location: Remote
+  - name: Amara Diallo
+    role: Marketing lead
+    reports_to: Tomás Ribeiro
+    team: Growth
+    location: Lisbon
+  - name: Noah Bennett
+    role: Customer success
+    reports_to: Tomás Ribeiro
+    team: Growth
+    location: London

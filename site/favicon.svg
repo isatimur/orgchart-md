@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>orgchart-md</title>
+  <rect width="64" height="64" rx="14" fill="#c8f21b"/>
+  <path d="M32 24v8M16 32h32M16 32v6M48 32v6" stroke="#0d1b14" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="21" y="10" width="22" height="14" rx="3.5" fill="#0d1b14"/>
+  <rect x="7" y="38" width="20" height="14" rx="3.5" fill="#0d1b14"/>
+  <rect x="37" y="38" width="20" height="14" rx="3.5" fill="#0d1b14"/>
+</svg>

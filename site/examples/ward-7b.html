@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending" data-mode="chart">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward 7B · Medical Ward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<style>
+@page{size:297mm 210mm;margin:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8dae0;display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm 0}
+[data-mode=preview] body{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10mm;padding:10mm}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+[data-mode=preview] .page{zoom:.5}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--fb);break-after:page;page-break-after:always;box-shadow:0 1px 3px rgba(0,0,0,.2),0 14px 34px rgba(0,0,0,.2)}
+.page:last-of-type{break-after:auto;page-break-after:auto}
+@media screen{.page{zoom:var(--zoom,1)}}
+@media print{body{display:block;background:none;padding:0}.page{zoom:1!important;box-shadow:none}}
+.p-head{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:calc(var(--u)*17mm);display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.p-titles{min-width:0}
+.p-kicker{font:600 calc(var(--u)*7.4pt)/1.15 var(--fm);letter-spacing:.14em;text-transform:uppercase;margin-bottom:calc(var(--u)*1.6mm)}
+.p-title{font:700 calc(var(--u)*20pt)/1.05 var(--fd);overflow-wrap:anywhere}
+.p-sub{font-size:calc(var(--u)*8.6pt);line-height:1.2;color:var(--muted);margin-top:calc(var(--u)*1.4mm)}
+.p-meta{flex:none;text-align:end;font:500 calc(var(--u)*7.4pt)/1.5 var(--fm);color:var(--muted)}
+.p-meta a{color:inherit;text-underline-offset:.4mm}
+.p-meta span,.p-meta a{display:block}
+.tree{position:absolute}
+.edges{position:absolute;left:0;top:0;overflow:visible;fill:none}
+.e{stroke:var(--edge);stroke-width:calc(var(--s)*.4);stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ed{stroke:var(--dot);stroke-width:calc(var(--s)*.5);stroke-dasharray:calc(var(--s)*1.7) calc(var(--s)*1.3);stroke-linecap:round;fill:none}
+.dd{fill:var(--dot)}
+.node{position:absolute}
+.card{position:relative;height:calc(var(--s)*19mm);display:flex;align-items:center;gap:calc(var(--s)*2.2mm);padding:0 calc(var(--s)*2.6mm);background:var(--card);overflow:hidden}
+.av{flex:none;width:calc(var(--s)*10.4mm);height:calc(var(--s)*10.4mm);border-radius:50%;display:grid;place-items:center;overflow:hidden;object-fit:cover;background:var(--team);color:var(--on);font:700 calc(var(--s)*8pt)/1 var(--fd);text-transform:uppercase}
+.tx{min-width:0;flex:1}
+.nm,.rl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nm{font:700 calc(var(--s)*8.6pt)/1.12 var(--fd);-webkit-line-clamp:2}
+.rl{font:400 calc(var(--s)*7pt)/1.2 var(--fb);color:var(--muted);-webkit-line-clamp:2;margin-top:calc(var(--s)*.5mm)}
+.mt,.dn{font:500 calc(var(--s)*6.1pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:calc(var(--s)*.7mm)}
+.dn{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.more{display:flex;align-items:center;justify-content:center;height:calc(var(--s)*5.5mm);font:600 calc(var(--s)*6.3pt)/1 var(--fb);text-decoration:none;white-space:nowrap;overflow:hidden}
+.p-foot{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);height:calc(var(--u)*9mm);display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}
+.legend{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4mm) calc(var(--u)*4.2mm);list-style:none;font:500 calc(var(--u)*7pt)/1.2 var(--fb);color:var(--ink)}
+.lg{display:flex;align-items:center;gap:calc(var(--u)*1.6mm)}
+.sw{display:block;width:calc(var(--u)*3mm);height:calc(var(--u)*3mm);background:var(--team);border-radius:var(--sw-r)}
+.sw-open{background:transparent;border:.3mm dashed var(--ink)}
+.sw-dot{width:calc(var(--u)*7mm);height:0;background:none;border-top:.5mm dashed var(--dot);border-radius:0}
+.sw-more{background:none;width:auto;height:auto;font-weight:700;color:var(--ink)}
+.p-note{flex:none;max-width:45%;font-size:calc(var(--u)*7pt);color:var(--muted);text-align:end}
+.dcols{position:absolute;display:flex}
+.dcol{flex:1;min-width:0}
+.dteam{display:flex;align-items:center;gap:calc(var(--u)*2mm);height:calc(var(--u)*7mm);margin-top:calc(var(--u)*3mm);font:700 calc(var(--u)*9pt)/1 var(--fd);color:var(--ink)}
+.dcol>.dteam:first-child{margin-top:0}
+.dteam i{display:block;flex:none;width:calc(var(--u)*3.4mm);height:calc(var(--u)*3.4mm);background:var(--team);border-radius:var(--sw-r)}
+.dteam span{margin-inline-start:auto;font:500 calc(var(--u)*6.6pt)/1 var(--fm);color:var(--muted)}
+.drow{display:flex;align-items:center;gap:calc(var(--u)*2.6mm);height:calc(var(--u)*11mm)}
+.drow .av{width:calc(var(--u)*7.6mm);height:calc(var(--u)*7.6mm);font-size:calc(var(--u)*6.2pt)}
+.drow .tx{flex:1}
+.drow .nm{font-size:calc(var(--u)*8.6pt);-webkit-line-clamp:1}
+.drow .rl{font-size:calc(var(--u)*7.1pt);-webkit-line-clamp:1;margin-top:calc(var(--u)*.3mm)}
+.mg{font:500 calc(var(--u)*6.2pt)/1.2 var(--fm);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl{flex:none;max-width:32%;font:500 calc(var(--u)*6.8pt)/1.2 var(--fm);color:var(--muted);text-align:end;overflow-wrap:anywhere}
+
+.theme-government{--bg:#fff;--ink:#111;--muted:#444a52;--line:#b9bcc2;--card:#fff;--edge:#111;--dot:#7b1e3a;--on:#fff;--sw-r:0;
+  --fd:"Source Serif 4","Noto Naskh Arabic",Georgia,serif;--fb:"Source Sans 3","Noto Sans Arabic",system-ui,sans-serif;--fm:"Source Sans 3","Noto Sans Arabic",system-ui,sans-serif}
+.theme-government .p-kicker{font-family:"Source Sans 3","Noto Sans Arabic",sans-serif;font-weight:700;letter-spacing:.2em;color:#7b1e3a}
+.theme-government .p-title{font-weight:700;font-size:calc(var(--u)*21pt);letter-spacing:0}
+.theme-government .p-sub{font-family:"Source Serif 4","Noto Naskh Arabic",serif;font-style:italic;color:#333}
+.theme-government .p-meta{font-family:"Source Sans 3","Noto Sans Arabic",sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#333}
+.theme-government .p-head::after{content:"";position:absolute;inset-inline:0;bottom:calc(var(--u)*-3.2mm);height:.55mm;border-top:.9mm solid #111;border-bottom:.25mm solid #111}
+.theme-government .card{border:.3mm solid #111;border-inline-start:calc(var(--s)*2.4mm) solid var(--team);border-radius:0;padding-inline-start:calc(var(--s)*2.2mm)}
+.theme-government .av{border-radius:0;background:#f1f2f4;color:var(--team);border:.3mm solid var(--team);font-family:"Source Serif 4","Noto Naskh Arabic",serif;font-weight:700}
+.theme-government .card .av{width:calc(var(--s)*9.8mm);height:calc(var(--s)*9.8mm)}
+.theme-government .nm{font-family:"Source Serif 4","Noto Naskh Arabic",serif;font-weight:700;font-size:calc(var(--s)*8.8pt)}
+.theme-government .rl{color:#2b3036;font-weight:400}
+.theme-government .mt{font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#555b64;font-size:calc(var(--s)*5.6pt)}
+.theme-government .open .card{border:.3mm dashed #111;border-inline-start:calc(var(--s)*2.4mm) solid #b9bcc2;background:repeating-linear-gradient(135deg,#fff 0 1mm,#f1f2f4 1mm 1.5mm)}
+.theme-government .open .av{background:#fff;color:#111;border:.3mm dashed #111}
+.theme-government .more{background:var(--team);color:#fff;font-weight:700;letter-spacing:.03em}
+.theme-government .dn{color:#7b1e3a;font-style:italic}
+.theme-government .dteam{font-family:"Source Serif 4","Noto Naskh Arabic",serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:calc(var(--u)*8pt);border-bottom:.35mm solid #111}
+.theme-government .drow{border-bottom:.2mm solid #b9bcc2}
+.theme-government .drow .nm{font-size:calc(var(--u)*8.6pt)}
+
+</style>
+</head>
+<body>
+<section class="page theme-government" id="page-1" data-scale="1.2" data-wmm="297" style="--pw:297mm;--ph:210mm;--m:12mm;--u:1;--s:1.2">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">Organisation chart</p><h1 class="p-title" dir="auto">Ward 7B · Medical Ward</h1><p class="p-sub" dir="auto">Reporting lines and shift teams</p></div>
+<div class="p-meta"><span>Page 1 of 2</span></div></header>
+<div class="tree" style="left:75.3mm;top:33mm;width:146.4mm;height:118.8mm"><svg class="edges" width="146.4mm" height="118.8mm" viewBox="0 0 146.4 118.8" aria-hidden="true"><path class="e" d="M55.8 22.8L55.8 28.8M30 28.8L81.6 28.8M30 28.8L30 34.8M81.6 28.8L81.6 34.8M4.8 74.4L9.6 74.4M4.8 107.4L9.6 107.4M4.8 57.6L4.8 107.4M81.6 46.2L86.4 46.2M81.6 72.6L86.4 72.6M81.6 34.8L81.6 72.6"/><path class="ed" d="M86.4 46.2C73.2 46.2 73.2 46.2 60 46.2"/><circle class="dd" cx="60" cy="46.2" r="1.08"/></svg>
+<div class="node" style="left:25.8mm;top:0mm;width:60mm;height:22.8mm;--team:#1f3a5f"><div class="card"><span class="av" aria-hidden="true">DH</span><div class="tx"><div class="nm" dir="auto">Dr Imogen Hartley</div><div class="rl" dir="auto">Consultant, clinical lead</div><div class="mt" dir="auto">Medical</div></div></div></div>
+<div class="node" style="left:0mm;top:34.8mm;width:60mm;height:22.8mm;--team:#7b1e3a"><div class="card"><span class="av" aria-hidden="true">BO</span><div class="tx"><div class="nm" dir="auto">Beatrice Okoye</div><div class="rl" dir="auto">Ward Manager</div><div class="mt" dir="auto">Nursing leadership</div></div></div></div>
+<div class="node stub" style="left:9.6mm;top:63mm;width:60mm;height:29.4mm;--team:#7b1e3a"><div class="card"><span class="av" aria-hidden="true">CR</span><div class="tx"><div class="nm" dir="auto">Callum Reyes</div><div class="rl" dir="auto">Deputy Ward Manager</div><div class="mt" dir="auto">Nursing leadership</div></div></div><a class="more" href="#page-2">17 more · page 2 →</a></div>
+<div class="node" style="left:9.6mm;top:96mm;width:60mm;height:22.8mm;--team:#55612b"><div class="card"><span class="av" aria-hidden="true">NH</span><div class="tx"><div class="nm" dir="auto">Nina Haddad</div><div class="rl" dir="auto">Ward Clerk</div><div class="mt" dir="auto">Ward support</div></div></div></div>
+<div class="node" style="left:86.4mm;top:34.8mm;width:60mm;height:22.8mm;--team:#4a5560"><div class="card"><span class="av" aria-hidden="true">TF</span><div class="tx"><div class="nm" dir="auto">Tobias Ford</div><div class="rl" dir="auto">Ward Pharmacist</div><div class="mt" dir="auto">Allied health</div></div></div></div>
+<div class="node" style="left:86.4mm;top:61.2mm;width:60mm;height:22.8mm;--team:#4a5560"><div class="card"><span class="av" aria-hidden="true">YL</span><div class="tx"><div class="nm" dir="auto">Yan Mei Lau</div><div class="rl" dir="auto">Physiotherapist</div><div class="mt" dir="auto">Allied health</div></div></div></div></div>
+<footer class="p-foot"><ul class="legend"><li class="lg" style="--team:#1f3a5f"><i class="sw"></i>Medical</li><li class="lg" style="--team:#7b1e3a"><i class="sw"></i>Nursing leadership</li><li class="lg" style="--team:#55612b"><i class="sw"></i>Ward support</li><li class="lg" style="--team:#4a5560"><i class="sw"></i>Allied health</li><li class="lg"><i class="sw sw-dot"></i>Dotted-line report</li><li class="lg"><i class="sw sw-more">→</i>Continues on another page</li></ul><p class="p-note" dir="auto">A made-up ward, for the example. Vacancies are open roles.</p></footer>
+</section>
+<section class="page theme-government" id="page-2" data-scale="0.96" data-wmm="297" style="--pw:297mm;--ph:210mm;--m:12mm;--u:1;--s:0.96">
+<header class="p-head"><div class="p-titles"><p class="p-kicker" dir="auto">Ward 7B · Medical Ward</p><h1 class="p-title" dir="auto">Callum Reyes</h1><p class="p-sub" dir="auto">Deputy Ward Manager · Nursing leadership</p></div>
+<div class="p-meta"><span>Page 2 of 2</span><a href="#page-1">Continued from page 1</a></div></header>
+<div class="tree" style="left:59.29mm;top:33mm;width:178.42mm;height:153mm"><svg class="edges" width="178.42mm" height="153mm" viewBox="0 0 178.42 153" aria-hidden="true"><path class="e" d="M85.37 18.23L85.37 23.02M23.98 23.02L146.76 23.02M23.98 23.02L23.98 27.82M85.37 23.02L85.37 27.82M146.76 23.02L146.76 27.82M3.84 59.47L7.67 59.47M3.84 80.58L7.67 80.58M3.84 101.68L7.67 101.68M3.84 122.78L7.67 122.78M3.84 143.89L7.67 143.89M3.84 46.04L3.84 143.89M65.23 59.47L69.07 59.47M65.23 80.58L69.07 80.58M65.23 101.68L69.07 101.68M65.23 122.78L69.07 122.78M65.23 46.04L65.23 122.78M126.62 59.47L130.46 59.47M126.62 80.58L130.46 80.58M126.62 101.68L130.46 101.68M126.62 122.78L130.46 122.78M126.62 143.89L130.46 143.89M126.62 46.04L126.62 143.89"/></svg>
+<div class="node" style="left:61.39mm;top:0mm;width:47.96mm;height:18.23mm;--team:#7b1e3a"><div class="card"><span class="av" aria-hidden="true">CR</span><div class="tx"><div class="nm" dir="auto">Callum Reyes</div><div class="rl" dir="auto">Deputy Ward Manager</div><div class="mt" dir="auto">Nursing leadership</div></div></div></div>
+<div class="node" style="left:0mm;top:27.82mm;width:47.96mm;height:18.23mm;--team:#8a6a14"><div class="card"><span class="av" aria-hidden="true">RA</span><div class="tx"><div class="nm" dir="auto">Ruth Abara</div><div class="rl" dir="auto">Senior Nurse, early shift</div><div class="mt" dir="auto">Early shift</div></div></div></div>
+<div class="node" style="left:7.67mm;top:50.36mm;width:47.96mm;height:18.23mm;--team:#8a6a14"><div class="card"><span class="av" aria-hidden="true">KM</span><div class="tx"><div class="nm" dir="auto">Keith Morgan</div><div class="rl" dir="auto">Staff nurse</div><div class="mt" dir="auto">Early shift</div></div></div></div>
+<div class="node" style="left:7.67mm;top:71.46mm;width:47.96mm;height:18.23mm;--team:#8a6a14"><div class="card"><span class="av" aria-hidden="true">AP</span><div class="tx"><div class="nm" dir="auto">Ana Popescu</div><div class="rl" dir="auto">Staff nurse</div><div class="mt" dir="auto">Early shift</div></div></div></div>
+<div class="node" style="left:7.67mm;top:92.57mm;width:47.96mm;height:18.23mm;--team:#8a6a14"><div class="card"><span class="av" aria-hidden="true">FA</span><div class="tx"><div class="nm" dir="auto">Femi Adewale</div><div class="rl" dir="auto">Healthcare assistant</div><div class="mt" dir="auto">Early shift</div></div></div></div>
+<div class="node" style="left:7.67mm;top:113.67mm;width:47.96mm;height:18.23mm;--team:#8a6a14"><div class="card"><span class="av" aria-hidden="true">SB</span><div class="tx"><div class="nm" dir="auto">Sally Brandt</div><div class="rl" dir="auto">Healthcare assistant</div><div class="mt" dir="auto">Early shift</div></div></div></div>
+<div class="node open" style="left:7.67mm;top:134.77mm;width:47.96mm;height:18.23mm;--team:#8a6a14"><div class="card"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Staff nurse</div><div class="rl" dir="auto">Open role</div><div class="mt" dir="auto">Early shift</div></div></div></div>
+<div class="node" style="left:61.39mm;top:27.82mm;width:47.96mm;height:18.23mm;--team:#1d5c63"><div class="card"><span class="av" aria-hidden="true">OR</span><div class="tx"><div class="nm" dir="auto">Omar Rahman</div><div class="rl" dir="auto">Senior Nurse, late shift</div><div class="mt" dir="auto">Late shift</div></div></div></div>
+<div class="node" style="left:69.07mm;top:50.36mm;width:47.96mm;height:18.23mm;--team:#1d5c63"><div class="card"><span class="av" aria-hidden="true">JW</span><div class="tx"><div class="nm" dir="auto">Josie Whelan</div><div class="rl" dir="auto">Staff nurse</div><div class="mt" dir="auto">Late shift</div></div></div></div>
+<div class="node" style="left:69.07mm;top:71.46mm;width:47.96mm;height:18.23mm;--team:#1d5c63"><div class="card"><span class="av" aria-hidden="true">DN</span><div class="tx"><div class="nm" dir="auto">Dariusz Nowak</div><div class="rl" dir="auto">Staff nurse</div><div class="mt" dir="auto">Late shift</div></div></div></div>
+<div class="node" style="left:69.07mm;top:92.57mm;width:47.96mm;height:18.23mm;--team:#1d5c63"><div class="card"><span class="av" aria-hidden="true">AB</span><div class="tx"><div class="nm" dir="auto">Aisha Bello</div><div class="rl" dir="auto">Healthcare assistant</div><div class="mt" dir="auto">Late shift</div></div></div></div>
+<div class="node" style="left:69.07mm;top:113.67mm;width:47.96mm;height:18.23mm;--team:#1d5c63"><div class="card"><span class="av" aria-hidden="true">HP</span><div class="tx"><div class="nm" dir="auto">Hugh Pemberton</div><div class="rl" dir="auto">Healthcare assistant</div><div class="mt" dir="auto">Late shift</div></div></div></div>
+<div class="node" style="left:122.78mm;top:27.82mm;width:47.96mm;height:18.23mm;--team:#6b4423"><div class="card"><span class="av" aria-hidden="true">LF</span><div class="tx"><div class="nm" dir="auto">Lorna Fitch</div><div class="rl" dir="auto">Senior Nurse, night shift</div><div class="mt" dir="auto">Night shift</div></div></div></div>
+<div class="node" style="left:130.46mm;top:50.36mm;width:47.96mm;height:18.23mm;--team:#6b4423"><div class="card"><span class="av" aria-hidden="true">VJ</span><div class="tx"><div class="nm" dir="auto">Vikram Joshi</div><div class="rl" dir="auto">Staff nurse</div><div class="mt" dir="auto">Night shift</div></div></div></div>
+<div class="node" style="left:130.46mm;top:71.46mm;width:47.96mm;height:18.23mm;--team:#6b4423"><div class="card"><span class="av" aria-hidden="true">EM</span><div class="tx"><div class="nm" dir="auto">Elena Marin</div><div class="rl" dir="auto">Staff nurse</div><div class="mt" dir="auto">Night shift</div></div></div></div>
+<div class="node open" style="left:130.46mm;top:92.57mm;width:47.96mm;height:18.23mm;--team:#6b4423"><div class="card"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Staff nurse</div><div class="rl" dir="auto">Open role</div><div class="mt" dir="auto">Night shift</div></div></div></div>
+<div class="node" style="left:130.46mm;top:113.67mm;width:47.96mm;height:18.23mm;--team:#6b4423"><div class="card"><span class="av" aria-hidden="true">PD</span><div class="tx"><div class="nm" dir="auto">Patrick Dunne</div><div class="rl" dir="auto">Healthcare assistant</div><div class="mt" dir="auto">Night shift</div></div></div></div>
+<div class="node open" style="left:130.46mm;top:134.77mm;width:47.96mm;height:18.23mm;--team:#6b4423"><div class="card"><span class="av av-open" aria-hidden="true">+</span><div class="tx"><div class="nm" dir="auto">Healthcare assistant</div><div class="rl" dir="auto">Open role</div><div class="mt" dir="auto">Night shift</div></div></div></div></div>
+<footer class="p-foot"><ul class="legend"><li class="lg" style="--team:#7b1e3a"><i class="sw"></i>Nursing leadership</li><li class="lg" style="--team:#8a6a14"><i class="sw"></i>Early shift</li><li class="lg" style="--team:#1d5c63"><i class="sw"></i>Late shift</li><li class="lg" style="--team:#6b4423"><i class="sw"></i>Night shift</li><li class="lg"><i class="sw sw-open"></i>Open role</li></ul><p class="p-note" dir="auto">A made-up ward, for the example. Vacancies are open roles.</p></footer>
+</section>
+<script>(function(){var d=document.documentElement;function fit(){var bad=0;document.querySelectorAll('.page .nm,.page .rl').forEach(function(e){if(e.scrollHeight>e.clientHeight+4)bad++;});var min=9;document.querySelectorAll('.page').forEach(function(p){var r=p.getBoundingClientRect();var t=p.querySelector('.tree,.dcols');if(t){var q=t.getBoundingClientRect();if(q.left<r.left-1||q.top<r.top-1||q.right>r.right+1||q.bottom>r.bottom+1)bad++;}var s=parseFloat(p.getAttribute('data-scale'));if(s&&s<min)min=s;});d.setAttribute('data-fit',bad?'overflow':'ok');d.setAttribute('data-min-scale',min===9?'1':String(min));if(d.getAttribute('data-mode')!=='preview'){var p=document.querySelector('.page');if(p){var w=parseFloat(p.getAttribute('data-wmm'))*96/25.4;document.body.style.setProperty('--zoom',String(Math.max(.25,Math.min(1,(innerWidth-24)/w))));}}}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('resize',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>
